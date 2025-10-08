@@ -5,4 +5,5 @@ export const CATEGORIES = {
   WEB_DEVELOPMENT: 'web development',
   YOUTUBE_COURSE: 'youtube course',
   UDEMY_COURSE: 'udemy course',
+  GAME_DEVELOPMENT: 'game development',
 }
