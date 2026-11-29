@@ -23,12 +23,12 @@ Este es mi portafolio profesional, desarrollado en **React** y modernizado a par
 
 2. Instala las dependencias:
    ```sh
-   npm install
+   pnpm install
    ```
 
 3. Inicia el servidor de desarrollo:
    ```sh
-   npm run dev
+   pnpm dev
    ```
 
 4. Abre [http://localhost:5173/Web_Portfolio/](http://localhost:5173/Web_Portfolio/) en tu navegador.
