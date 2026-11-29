@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF, useAnimations } from '@react-three/drei';
+import type { Group } from 'three';
 import '../../styles/Avatar3D.css';
 
 const BASE_URL = import.meta.env.BASE_URL;
@@ -17,7 +18,7 @@ interface AvatarModelProps {
 function AvatarModel({ canvasRef }: AvatarModelProps) {
     const gltf = useGLTF(`${BASE_URL}assets/images/avatar.glb`);
     const { actions } = useAnimations(gltf.animations, gltf.scene);
-    const modelRef = useRef<any>(null);
+    const modelRef = useRef<Group>(null);
 
     const mouse = useRef({ x: 0, y: 0 });
 
