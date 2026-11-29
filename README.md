@@ -31,14 +31,15 @@ Este es mi portafolio profesional, desarrollado en **React** y modernizado a par
    npm run dev
    ```
 
-4. Abre [http://localhost:5173](http://localhost:5173) en tu navegador.
+4. Abre [http://localhost:5173/Web_Portfolio/](http://localhost:5173/Web_Portfolio/) en tu navegador.
 
 ## Estructura del proyecto
 
 - `/src/pages` — Páginas principales (About, Resume, Portfolio, etc.)
 - `/src/components` — Componentes reutilizables (Header, Avatar3D, Navbar, etc.)
-- `/src/assets` — Imágenes, modelos y recursos estáticos.
-- `/src/styles` — Archivos CSS personalizados.
+- `/src/data` — Datos tipados de proyectos, habilidades, experiencia y métricas
+- `/src/styles` — Archivos CSS personalizados
+- `/public/assets` — Imágenes, modelos 3D, iconos y recursos estáticos
 
 ## Créditos
 
