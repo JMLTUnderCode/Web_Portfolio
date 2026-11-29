@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
-import { useLocation } from 'react-router-dom';
-import { IoEyeOutline } from 'react-icons/io5';
-import SlideInRightOnScroll from '../components/animation/SlideInRightOnScroll';
-import FadeInUpOnScroll from '../components/animation/FadeInUpOnScroll';
-import { Modal } from '../components/Modal';
 import { Trefoil } from 'ldrs/react';
+import React, { useState } from 'react';
+import { IoEyeOutline } from 'react-icons/io5';
+import { useLocation } from 'react-router-dom';
+import FadeInUpOnScroll from '../components/animation/FadeInUpOnScroll';
+import SlideInRightOnScroll from '../components/animation/SlideInRightOnScroll';
+import { Modal } from '../components/Modal';
 import 'ldrs/react/Trefoil.css';
 import { METRICS } from '../data/metrics';
 
@@ -34,11 +34,14 @@ export function GitHub_Metrics() {
     };
 
     return (
-        <article className={`pages github_metrics${isActive ? ' active' : ''}`} data-page="github_metrics">
+        <article
+            className={`pages github_metrics${isActive ? ' active' : ''}`}
+            data-page="github_metrics"
+        >
             <header>
                 <SlideInRightOnScroll>
                     <h2 className="h2 article-title">Github Metrics</h2>
-                 </SlideInRightOnScroll>
+                </SlideInRightOnScroll>
             </header>
             <section className="projects">
                 <ul className="project-list">
@@ -73,8 +76,13 @@ export function GitHub_Metrics() {
                                             loading="lazy"
                                             alt={metric.title}
                                             className={`metric-img${loadedImages[metric.title] ? ' show' : ''}`}
-                                            onLoad={() => setLoadedImages(prev => ({ ...prev, [metric.title]: true }))}
-                                         />
+                                            onLoad={() =>
+                                                setLoadedImages((prev) => ({
+                                                    ...prev,
+                                                    [metric.title]: true,
+                                                }))
+                                            }
+                                        />
                                     </figure>
                                 </a>
                             </li>
@@ -82,13 +90,13 @@ export function GitHub_Metrics() {
                     ))}
                 </ul>
             </section>
-            <Modal 
-                modalUrl={modalUrl} 
-                isClosing={isClosing} 
-                imgLoaded={imgLoaded} 
-                handleCloseModal={handleCloseModal} 
-                setImgLoaded={setImgLoaded} 
+            <Modal
+                modalUrl={modalUrl}
+                isClosing={isClosing}
+                imgLoaded={imgLoaded}
+                handleCloseModal={handleCloseModal}
+                setImgLoaded={setImgLoaded}
             />
         </article>
     );
-};
+}

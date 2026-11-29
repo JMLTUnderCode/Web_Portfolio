@@ -1,7 +1,7 @@
-import { IoClose, IoLogoGithub, IoGlobeOutline } from 'react-icons/io5';
+import { IoClose, IoGlobeOutline, IoLogoGithub } from 'react-icons/io5';
+import type { Project } from '../types.d';
 import ZoomInUp from './animation/BackInDown';
 import ZoomOutDown from './animation/BackOutDown';
-import type { Project } from '../types.d';
 
 interface ProjectModalProps {
     project: Project | null;
@@ -9,12 +9,15 @@ interface ProjectModalProps {
     handleCloseModal: () => void;
 }
 
-export function ProjectModal({ project, isClosing, handleCloseModal }: ProjectModalProps) {
-    if (!project) return null;
+interface ProjectModalContentProps {
+    project: Project;
+    handleCloseModal: () => void;
+}
 
-    const ModalContent = () => (
-        <div className="project-modal" onClick={e => e.stopPropagation()}>
-            <button className="project-modal-close" onClick={handleCloseModal}>
+function ProjectModalContent({ project, handleCloseModal }: ProjectModalContentProps) {
+    return (
+        <div className="project-modal" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="project-modal-close" onClick={handleCloseModal}>
                 <IoClose size={20} />
             </button>
 
@@ -26,12 +29,22 @@ export function ProjectModal({ project, isClosing, handleCloseModal }: ProjectMo
 
                 <div className="project-modal-links">
                     {project.githubUrl && (
-                        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="project-modal-link">
+                        <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-modal-link"
+                        >
                             <IoLogoGithub size={20} /> GitHub
                         </a>
                     )}
                     {project.projectUrl && (
-                        <a href={project.projectUrl} target="_blank" rel="noopener noreferrer" className="project-modal-link">
+                        <a
+                            href={project.projectUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-modal-link"
+                        >
                             <IoGlobeOutline size={20} /> Live Demo
                         </a>
                     )}
@@ -39,16 +52,20 @@ export function ProjectModal({ project, isClosing, handleCloseModal }: ProjectMo
             </div>
         </div>
     );
+}
+
+export function ProjectModal({ project, isClosing, handleCloseModal }: ProjectModalProps) {
+    if (!project) return null;
 
     return (
         <div className="metric-modal-overlay" onClick={handleCloseModal}>
             {isClosing ? (
                 <ZoomOutDown>
-                    <ModalContent />
+                    <ProjectModalContent project={project} handleCloseModal={handleCloseModal} />
                 </ZoomOutDown>
             ) : (
                 <ZoomInUp>
-                    <ModalContent />
+                    <ProjectModalContent project={project} handleCloseModal={handleCloseModal} />
                 </ZoomInUp>
             )}
         </div>
