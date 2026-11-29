@@ -1,7 +1,7 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useAnimations, useGLTF } from '@react-three/drei';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { useGLTF, useAnimations } from '@react-three/drei';
+import React, { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import type { Group } from 'three';
 import '../../styles/Avatar3D.css';
 
@@ -48,15 +48,15 @@ function AvatarModel({ canvasRef }: AvatarModelProps) {
     }, [actions, canvasRef]);
 
     useFrame(() => {
-    if (modelRef.current) {
-        const maxY = 0.6; // más pronunciado horizontal
-        const maxX = 0.35; // más pronunciado vertical
-        const rotY = clamp(mouse.current.x * maxY, -maxY, maxY);
-        const rotX = clamp(mouse.current.y * maxX, -maxX, maxX); // signo positivo para movimiento natural
-        modelRef.current.rotation.y = rotY;
-        modelRef.current.rotation.x = rotX;
-    }
-});
+        if (modelRef.current) {
+            const maxY = 0.6; // más pronunciado horizontal
+            const maxX = 0.35; // más pronunciado vertical
+            const rotY = clamp(mouse.current.x * maxY, -maxY, maxY);
+            const rotX = clamp(mouse.current.y * maxX, -maxX, maxX); // signo positivo para movimiento natural
+            modelRef.current.rotation.y = rotY;
+            modelRef.current.rotation.x = rotX;
+        }
+    });
 
     return (
         <group ref={modelRef}>
