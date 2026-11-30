@@ -1183,6 +1183,7 @@ main {
   overflow: hidden;
   border-radius: 15px;
   background: var(--bg-gradient-onyx);
+  object-fit: contain;
 }
 
 .project-img::before {
