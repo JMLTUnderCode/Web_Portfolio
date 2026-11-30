@@ -25,7 +25,12 @@ const Header: React.FC = () => {
                     </h1>
                     <p className="title">FullStack and Software Developer</p>
                 </div>
-                <button className="info_more-btn" data-sidebar-btn onClick={handleSidebarToggle}>
+                <button
+                    className="info_more-btn"
+                    data-sidebar-btn
+                    onClick={handleSidebarToggle}
+                    type="button"
+                >
                     <span>Show Contacts</span>
                     <IoChevronDown />
                 </button>

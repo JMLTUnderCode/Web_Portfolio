@@ -17,8 +17,15 @@ export function MetricModal({
     setImgLoaded,
 }: MetricModalProps) {
     return (
-        <div className="metric-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="metric-modal-close" onClick={handleCloseModal}>
+        <div
+            className="metric-modal"
+            onClick={(e) => e.stopPropagation()}
+            onKeyUp={(e) => e.stopPropagation()}
+            onKeyDown={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+        >
+            <button className="metric-modal-close" onClick={handleCloseModal} type="button">
                 <IoClose size={20} />
             </button>
             {!imgLoaded && (
