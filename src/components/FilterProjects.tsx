@@ -18,7 +18,7 @@ export function FilterProjects() {
 
     return (
         <>
-            <ul className="filter-list">
+            <ul className="filter-list" data-testid="filter-list">
                 {Object.values(CATEGORIES).map((cat: string) => (
                     <li className="filter-item" key={cat}>
                         <button
