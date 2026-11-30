@@ -1,7 +1,6 @@
 import { useAnimations, useGLTF } from '@react-three/drei';
 import { Canvas, useFrame } from '@react-three/fiber';
 import React, { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import type { Group } from 'three';
 import '../../styles/Avatar3D.css';
 
@@ -23,8 +22,8 @@ function AvatarModel({ canvasRef }: AvatarModelProps) {
     const mouse = useRef({ x: 0, y: 0 });
 
     React.useEffect(() => {
-        if (actions && actions['Idle']) {
-            actions['Idle'].play();
+        if (actions?.Idle) {
+            actions.Idle.play();
         }
         const handleMouseMove = (e: MouseEvent) => {
             if (!canvasRef.current) return;
@@ -67,14 +66,13 @@ function AvatarModel({ canvasRef }: AvatarModelProps) {
 
 export default function Avatar3D() {
     const canvasRef = useRef<HTMLDivElement>(null);
-    const location = useLocation();
     const [animate, setAnimate] = useState(false);
 
     useEffect(() => {
         setAnimate(true);
         const timeout = setTimeout(() => setAnimate(false), 700);
         return () => clearTimeout(timeout);
-    }, [location.pathname]);
+    }, []);
 
     return (
         <div style={{ position: 'relative', width: 140, height: 140 }}>
