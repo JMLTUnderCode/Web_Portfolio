@@ -24,7 +24,14 @@ export function Modal({
     return (
         <>
             {modalUrl && (
-                <div className="metric-modal-overlay" onClick={handleCloseModal}>
+                <div
+                    className="metric-modal-overlay"
+                    onClick={handleCloseModal}
+                    onKeyUp={(e) => e.stopPropagation()}
+                    onKeyDown={(e) => e.stopPropagation()}
+                    role="dialog"
+                    aria-modal="true"
+                >
                     {isClosing ? (
                         <ZoomOutDown>
                             <MetricModal

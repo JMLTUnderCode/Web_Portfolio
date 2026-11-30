@@ -16,7 +16,14 @@ interface ProjectModalContentProps {
 
 function ProjectModalContent({ project, handleCloseModal }: ProjectModalContentProps) {
     return (
-        <div className="project-modal" onClick={(e) => e.stopPropagation()}>
+        <div
+            className="project-modal"
+            role="dialog"
+            aria-modal="true"
+            onKeyUp={(e) => e.stopPropagation}
+            onKeyDown={(e) => e.stopPropagation}
+            onClick={(e) => e.stopPropagation()}
+        >
             <button type="button" className="project-modal-close" onClick={handleCloseModal}>
                 <IoClose size={20} />
             </button>
@@ -58,7 +65,14 @@ export function ProjectModal({ project, isClosing, handleCloseModal }: ProjectMo
     if (!project) return null;
 
     return (
-        <div className="metric-modal-overlay" onClick={handleCloseModal}>
+        <div
+            className="metric-modal-overlay"
+            onClick={handleCloseModal}
+            onKeyUp={(e) => e.stopPropagation()}
+            onKeyDown={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+        >
             {isClosing ? (
                 <ZoomOutDown>
                     <ProjectModalContent project={project} handleCloseModal={handleCloseModal} />
