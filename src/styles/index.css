@@ -1174,6 +1174,7 @@ main {
 .project-item > .project-link { width: 100%; cursor: pointer; }
 
 .project-img {
+  min-width: 140px;
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
