@@ -388,6 +388,20 @@ main {
 .avatar-box {
   background: var(--bg-gradient-onyx);
   border-radius: 20px;
+  width: 140px;
+  height: 140px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.avatar-skeleton {
+  width: 140px;
+  height: 140px;
+  position: relative;
+  border-radius: 20px;
+  background: var(--bg-gradient-onyx);
+  flex-shrink: 0;
+  overflow: hidden;
 }
 
 .info-content .name {

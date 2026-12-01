@@ -15,7 +15,7 @@ describe('Header', () => {
         const sidebar = container.querySelector<HTMLElement>('[data-sidebar]') as HTMLElement;
         const toggle = screen.getByRole('button', { name: /show contacts/i });
 
-        expect(container.querySelector('[data-testid="avatar-3d"]')).toBeInTheDocument();
+        await screen.findByTestId('avatar-3d');
         expect(sidebar).not.toHaveClass('active');
         expect(container.querySelectorAll('.social-link')).toHaveLength(SOCIALS.length);
         expect(screen.getByTitle('GitHub Profile')).toHaveAttribute('target', '_blank');
