@@ -1356,8 +1356,8 @@ main {
 }
 
 /* Replicar efecto hover para GitHub Metrics - escala la imagen metric-img */
-.project-item> .metric-open-btn:hover .metric-img,
-.project-item>.metric-open-btn:hover .metric-img {
+.metric-open-btn:hover .metric-img,
+.metric-open-btn:hover .metric-img {
   transform: scale(1.1);
 }
 
