@@ -38,7 +38,7 @@ Este es mi portafolio profesional, desarrollado en **React** y modernizado a par
 
 ## Scripts
 
-Requiere Node.js 20 o superior, `pnpm@12.23.0` y Chromium de Playwright para E2E (`pnpm exec playwright install --with-deps chromium`).
+Requiere Node.js 22.22.2 o superior (`jsdom@31` ya no admite Node 20), `pnpm@12.23.0` y Chromium de Playwright para E2E (`pnpm exec playwright install --with-deps chromium`).
 
 | Comando                  | Propósito                                                                                             |
 | ------------------------ | ----------------------------------------------------------------------------------------------------- |

@@ -11,7 +11,7 @@ Describe el contexto del repositorio. Es agnóstico al agente.
 ## Stack y tooling
 
 - Lenguaje(s): TypeScript (`~5.8.3`), CSS3 y HTML5 en el portafolio; JavaScript CommonJS en `agent-skills-installer/`, que es un proyecto independiente.
-- Runtime / versión: Node.js 20 en CI (`.github/workflows/deploy.yml` y `.github/workflows/checks_and_testings.yml`) y `>= 20` en la raíz (`package.json`); `agent-skills-installer/` mantiene su propio requisito `>= 18`.
+- Runtime / versión: Node.js 22 en CI (`.github/workflows/deploy.yml` y `.github/workflows/checks_and_testings.yml`) y `>= 22.22.2` en la raíz (`package.json`), mínimo que exige `jsdom@31`; `agent-skills-installer/` mantiene su propio requisito `>= 18`.
 - Gestor de paquetes: `pnpm@12.23.0` (`pnpm-lock.yaml`) en la raíz y, de forma independiente, en `agent-skills-installer/` (no forma parte del workspace raíz).
 - Frameworks / librerías clave: React 19.1, React Router DOM 7.7 (`HashRouter`), Vite 7.0, `@react-three/fiber`, `@react-three/drei`, `three` (`Avatar3D`), `framer-motion`, `animate.css`, `ldrs`, `react-icons`, `lucide-react`, `react-circular-menu`, Vitest, Testing Library y Playwright.
 - Finales de línea: LF en archivos de texto mediante `.gitattributes` y `.editorconfig`; los binarios no se convierten.
@@ -47,8 +47,8 @@ Describe el contexto del repositorio. Es agnóstico al agente.
 
 ## Integración continua
 
-- `.github/workflows/deploy.yml`: se dispara en cada push a `main`; prepara pnpm y Node.js 20 con caché, instala con `--frozen-lockfile`, ejecuta `pnpm run build` y publica `dist/` en GitHub Pages con `peaceiris/actions-gh-pages@v4` usando `GITHUB_TOKEN`.
-- `.github/workflows/checks_and_testings.yml`: se dispara en cada `pull_request`; prepara pnpm y Node.js 20 con caché, instala con `--frozen-lockfile`, descarga Chromium de Playwright con las dependencias del sistema y ejecuta `pnpm run validate`. Solo cuando la validación falla publica `playwright-report/` como artefacto.
+- `.github/workflows/deploy.yml`: se dispara en cada push a `main`; prepara pnpm y Node.js 22 con caché, instala con `--frozen-lockfile`, ejecuta `pnpm run build` y publica `dist/` en GitHub Pages con `peaceiris/actions-gh-pages@v4` usando `GITHUB_TOKEN`.
+- `.github/workflows/checks_and_testings.yml`: se dispara en cada `pull_request`; prepara pnpm y Node.js 22 con caché, instala con `--frozen-lockfile`, descarga Chromium de Playwright con las dependencias del sistema y ejecuta `pnpm run validate`. Solo cuando la validación falla publica `playwright-report/` como artefacto.
 - Ambos workflows operan únicamente sobre el portafolio: no instalan ni ejecutan `agent-skills-installer/`.
 
 ## Convenciones del proyecto
