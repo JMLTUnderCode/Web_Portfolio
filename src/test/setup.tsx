@@ -1,33 +1,40 @@
-import '@testing-library/jest-dom';
-import { vi } from 'vitest';
+import '@testing-library/jest-dom/vitest';
+import { cleanup } from '@testing-library/react';
+import { afterEach, vi } from 'vitest';
+
+vi.mock('ldrs/react', () => ({
+    Trefoil: () => <div data-testid="trefoil" />,
+}));
+
+afterEach(cleanup);
 
 // Mock IntersectionObserver (usado por FadeInUpOnScroll, SlideInRightOnScroll)
-// biome-ignore: noExplicitAny
-const mockIntersectionObserver = vi.fn(() => ({
-    observe: vi.fn(),
-    unobserve: vi.fn(),
-    disconnect: vi.fn(),
-    takeRecords: vi.fn(),
-    rootMargin: '0px',
-    root: null,
-    thresholds: [0],
-}));
-globalThis.IntersectionObserver = mockIntersectionObserver;
+class MockIntersectionObserver implements IntersectionObserver {
+    readonly root = null;
+    readonly rootMargin = '0px';
+    readonly thresholds = [];
+
+    observe = vi.fn();
+    unobserve = vi.fn();
+    disconnect = vi.fn();
+    takeRecords = vi.fn(() => []);
+}
+
+globalThis.IntersectionObserver = MockIntersectionObserver;
 
 // Mock ResizeObserver (usado por componentes scroll)
-// biome-ignore: noExplicitAny
-const mockResizeObserver = vi.fn(() => ({
-    observe: vi.fn(),
-    unobserve: vi.fn(),
-    disconnect: vi.fn(),
-    takeRecords: vi.fn(),
-}));
-globalThis.ResizeObserver = mockResizeObserver;
+class MockResizeObserver implements ResizeObserver {
+    observe = vi.fn();
+    unobserve = vi.fn();
+    disconnect = vi.fn();
+}
+
+globalThis.ResizeObserver = MockResizeObserver;
 
 // Mock window.matchMedia (usado por ScrollToTop y componentes responsivos)
 Object.defineProperty(window, 'matchMedia', {
     writable: true,
-    value: vi.fn().mockImplementation((query) => ({
+    value: vi.fn().mockImplementation((query: string) => ({
         matches: false,
         media: query,
         onchange: null,

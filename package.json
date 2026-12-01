@@ -11,13 +11,16 @@
         "dev": "vite",
         "build": "tsc -b && vite build",
         "lint": "biome lint src vite.config.ts",
-        "check": "biome check src vite.config.ts biome.json package.json",
-        "check:fix": "biome check --write src vite.config.ts biome.json package.json",
-        "typecheck": "tsc -b",
+        "check": "biome check src tests scripts vite.config.ts vitest.config.ts playwright.config.ts biome.json package.json index.html",
+        "check:fix": "biome check --write src tests scripts vite.config.ts vitest.config.ts playwright.config.ts biome.json package.json index.html",
+        "typecheck": "tsc -b && pnpm run typecheck:e2e",
+        "typecheck:e2e": "tsc -p tsconfig.e2e.json",
         "test": "vitest run",
         "test:watch": "vitest",
         "test:coverage": "vitest run --coverage",
-        "preview": "vite preview"
+        "test:e2e": "playwright test",
+        "preview": "vite preview",
+        "validate": "node scripts/validate.mjs"
     },
     "dependencies": {
         "@react-three/drei": "^10.6.1",
@@ -37,6 +40,7 @@
     },
     "devDependencies": {
         "@biomejs/biome": "^2.6.9",
+        "@playwright/test": "^1.65.1",
         "@testing-library/jest-dom": "^8.0.0",
         "@testing-library/react": "^16.3.3",
         "@testing-library/user-event": "^14.6.13",

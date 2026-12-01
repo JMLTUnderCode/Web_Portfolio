@@ -1,7 +1,22 @@
 {
     "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
     "files": {
-        "includes": ["src/**/*.{ts,tsx}", "vite.config.ts", "biome.json", "package.json"]
+        "includes": [
+            "src/**/*.{ts,tsx}",
+            "tests/**/*.ts",
+            "scripts/**/*.mjs",
+            "playwright.config.ts",
+            "vitest.config.ts",
+            "vite.config.ts",
+            "biome.json",
+            "package.json",
+            "!agent-skills-installer",
+            "!tools",
+            "!dist",
+            "!coverage",
+            "!playwright-report",
+            "!test-results"
+        ]
     },
     "formatter": {
         "enabled": true,
