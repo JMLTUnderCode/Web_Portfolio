@@ -1,0 +1,48 @@
+name: Checks and Testings
+
+on:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      # La imagen oficial ya trae los navegadores de Playwright y sus
+      # dependencias del sistema, así que desaparece el `apt` del run.
+      # La etiqueta debe coincidir con la versión de @playwright/test.
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Ensure Playwright browser
+        run: pnpm exec playwright install chromium
+
+      - name: Run validation pipeline
+        run: pnpm run validate
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report/

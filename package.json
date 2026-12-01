@@ -4,16 +4,23 @@
     "version": "0.0.0",
     "type": "module",
     "engines": {
-        "node": ">=20"
+        "node": ">=22.22.2"
     },
     "packageManager": "pnpm@12.23.0",
     "scripts": {
         "dev": "vite",
         "build": "tsc -b && vite build",
         "lint": "biome lint src vite.config.ts",
-        "check": "biome check src vite.config.ts biome.json package.json",
-        "check:fix": "biome check --write src vite.config.ts biome.json package.json",
-        "preview": "vite preview"
+        "check": "biome check src tests scripts vite.config.ts vitest.config.ts playwright.config.ts biome.json package.json index.html",
+        "check:fix": "biome check --write src tests scripts vite.config.ts vitest.config.ts playwright.config.ts biome.json package.json index.html",
+        "typecheck": "tsc -b && pnpm run typecheck:e2e",
+        "typecheck:e2e": "tsc -p tsconfig.e2e.json",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "test:coverage": "vitest run --coverage",
+        "test:e2e": "playwright test",
+        "preview": "vite preview",
+        "validate": "node scripts/validate.mjs"
     },
     "dependencies": {
         "@react-three/drei": "^10.6.1",
@@ -33,11 +40,18 @@
     },
     "devDependencies": {
         "@biomejs/biome": "^2.6.9",
+        "@playwright/test": "^1.65.1",
+        "@testing-library/jest-dom": "^8.0.0",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.13",
         "@types/react": "^19.1.8",
         "@types/react-dom": "^19.1.6",
         "@types/three": "^0.187.0",
         "@vitejs/plugin-react": "^4.6.0",
+        "@vitest/coverage-v8": "^5.1.2",
+        "jsdom": "^31.0.1",
         "typescript": "~5.8.3",
-        "vite": "^7.0.4"
+        "vite": "^7.0.4",
+        "vitest": "^5.1.2"
     }
 }

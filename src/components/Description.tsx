@@ -13,9 +13,9 @@ export function Description() {
             </header>
 
             <section className="about-text">
-                {ABOUTME.map((text, idx) => (
-                    <FadeInUpOnScroll key={idx}>
-                        <p key={idx}>{text}</p>
+                {ABOUTME.map((text) => (
+                    <FadeInUpOnScroll key={text}>
+                        <p key={text}>{text}</p>
                     </FadeInUpOnScroll>
                 ))}
             </section>

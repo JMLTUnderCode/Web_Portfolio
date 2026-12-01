@@ -37,7 +37,14 @@ export function ProjectsList({ category }: { category: string }) {
                         data-category={project.category}
                         key={project.title}
                     >
-                        <div className="project-link" onClick={() => handleOpenModal(project)}>
+                        <div
+                            className="project-link"
+                            onClick={() => handleOpenModal(project)}
+                            onKeyUp={(e) => e.stopPropagation()}
+                            onKeyDown={(e) => e.stopPropagation()}
+                            role="dialog"
+                            aria-modal="true"
+                        >
                             <figure className="project-img">
                                 <div className="project-item-icon-box">
                                     <IoEyeOutline />

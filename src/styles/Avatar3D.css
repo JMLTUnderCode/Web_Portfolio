@@ -10,12 +10,7 @@
 }
 
 .avatar-box-bg.animate {
-	background: linear-gradient(
-		to top,
-		#000 0%,
-		#111 80%,
-		transparent 100%
-	);
-	opacity: 1;
-	box-shadow: 0 0 80px 20px #ffb300;
+    background: transparent;
+    opacity: 1;
+    box-shadow: 0 0 80px 20px #ffb300;
 }

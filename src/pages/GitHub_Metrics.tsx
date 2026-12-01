@@ -48,7 +48,7 @@ export function GitHub_Metrics() {
                     {METRICS.map((metric) => (
                         <FadeInUpOnScroll key={metric.title}>
                             <li className="project-item active">
-                                <a
+                                <button
                                     type="button"
                                     className="metric-open-btn"
                                     onClick={() => handleOpenModal(metric.url)}
@@ -84,7 +84,7 @@ export function GitHub_Metrics() {
                                             }
                                         />
                                     </figure>
-                                </a>
+                                </button>
                             </li>
                         </FadeInUpOnScroll>
                     ))}

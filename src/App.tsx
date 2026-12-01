@@ -1,11 +1,17 @@
+import { lazy, Suspense } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import ScrollToTop from './components/animation/ScrollToTop';
 import Header from './components/Header';
 import Navbar from './components/Navbar';
-import About from './pages/About';
-import { GitHub_Metrics } from './pages/GitHub_Metrics';
-import { Projects } from './pages/Projects';
-import { Resume } from './pages/Resume';
+
+const About = lazy(() => import('./pages/About'));
+const Resume = lazy(() => import('./pages/Resume').then((module) => ({ default: module.Resume })));
+const GitHubMetrics = lazy(() =>
+    import('./pages/GitHub_Metrics').then((module) => ({ default: module.GitHub_Metrics }))
+);
+const Projects = lazy(() =>
+    import('./pages/Projects').then((module) => ({ default: module.Projects }))
+);
 
 function App() {
     return (
@@ -15,13 +21,15 @@ function App() {
                 <Header />
                 <div className="main-content">
                     <Navbar />
-                    <Routes>
-                        <Route path="/" element={<Navigate to="/about" replace />} />
-                        <Route path="/about" element={<About />} />
-                        <Route path="/resume" element={<Resume />} />
-                        <Route path="/github_metrics" element={<GitHub_Metrics />} />
-                        <Route path="/projects" element={<Projects />} />
-                    </Routes>
+                    <Suspense fallback={<div className="pages active" aria-busy="true" />}>
+                        <Routes>
+                            <Route path="/" element={<Navigate to="/about" replace />} />
+                            <Route path="/about" element={<About />} />
+                            <Route path="/resume" element={<Resume />} />
+                            <Route path="/github_metrics" element={<GitHubMetrics />} />
+                            <Route path="/projects" element={<Projects />} />
+                        </Routes>
+                    </Suspense>
                 </div>
             </main>
         </HashRouter>

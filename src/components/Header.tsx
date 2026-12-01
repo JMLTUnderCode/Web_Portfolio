@@ -1,8 +1,15 @@
 import React from 'react';
 import { IoChevronDown } from 'react-icons/io5';
-import Avatar3D from './animation/Avatar3D';
 import { ContactMenu } from './ContactMenu';
 import { SocialMenu } from './SocialMenu';
+
+const Avatar3D = React.lazy(() => import('./animation/Avatar3D'));
+
+const AvatarSkeleton = () => (
+    <div className="avatar-skeleton">
+        <div className="avatar-box-bg animate" />
+    </div>
+);
 
 const Header: React.FC = () => {
     const sidebarRef = React.useRef<HTMLElement>(null);
@@ -17,7 +24,9 @@ const Header: React.FC = () => {
         <aside className="sidebar" data-sidebar ref={sidebarRef}>
             <div className="sidebar-info">
                 <figure className="avatar-box">
-                    <Avatar3D />
+                    <React.Suspense fallback={<AvatarSkeleton />}>
+                        <Avatar3D />
+                    </React.Suspense>
                 </figure>
                 <div className="info-content">
                     <h1 className="name" title="Junior M. Lara T.">
@@ -25,7 +34,12 @@ const Header: React.FC = () => {
                     </h1>
                     <p className="title">FullStack and Software Developer</p>
                 </div>
-                <button className="info_more-btn" data-sidebar-btn onClick={handleSidebarToggle}>
+                <button
+                    className="info_more-btn"
+                    data-sidebar-btn
+                    onClick={handleSidebarToggle}
+                    type="button"
+                >
                     <span>Show Contacts</span>
                     <IoChevronDown />
                 </button>

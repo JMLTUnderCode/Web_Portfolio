@@ -1,0 +1,27 @@
+import { expect, test } from './fixtures';
+import { AppPage, ROUTES } from './pages/AppPage';
+
+test.describe('Navigation Bar', () => {
+    test('redirige la raíz a About y marca el enlace activo', async ({ page }) => {
+        const app = new AppPage(page);
+        await page.goto('#/');
+        await expect(page).toHaveURL(/#\/about$/);
+        await expect(app.navLink('About')).toHaveAttribute('aria-current', 'page');
+    });
+
+    const routes = [
+        ['About', ROUTES.about],
+        ['Resume', ROUTES.resume],
+        ['Github Metrics', ROUTES.metrics],
+        ['Projects', ROUTES.projects],
+    ] as const;
+
+    for (const [name, route] of routes) {
+        test(`navega a ${name} al hacer clic`, async ({ page }) => {
+            const app = new AppPage(page);
+            await app.goto(ROUTES.about);
+            await app.navigateTo(name, route);
+            await expect(app.navLink(name)).toHaveAttribute('aria-current', 'page');
+        });
+    }
+});

@@ -18,10 +18,11 @@ export function FilterProjects() {
 
     return (
         <>
-            <ul className="filter-list">
+            <ul className="filter-list" data-testid="filter-list">
                 {Object.values(CATEGORIES).map((cat: string) => (
                     <li className="filter-item" key={cat}>
                         <button
+                            type="button"
                             className={selectedCategory === cat ? 'active' : ''}
                             onClick={() => setSelectedCategory(cat)}
                             data-filter-btn
@@ -34,6 +35,7 @@ export function FilterProjects() {
 
             <div className="filter-select-box">
                 <button
+                    type="button"
                     className={`filter-select ${ShowFilters ? 'active' : ''}`}
                     data-select
                     onClick={handleOpenFilters}
@@ -49,7 +51,11 @@ export function FilterProjects() {
                     <ul className="select-list">
                         {Object.values(CATEGORIES).map((cat) => (
                             <li className="select-item" key={cat}>
-                                <button data-select-item onClick={() => handleSelectionFilter(cat)}>
+                                <button
+                                    data-select-item
+                                    type="button"
+                                    onClick={() => handleSelectionFilter(cat)}
+                                >
                                     {cat.charAt(0).toUpperCase() + cat.slice(1)}
                                 </button>
                             </li>
