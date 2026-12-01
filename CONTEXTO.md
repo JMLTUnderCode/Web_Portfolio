@@ -48,7 +48,7 @@ Describe el contexto del repositorio. Es agnóstico al agente.
 ## Integración continua
 
 - `.github/workflows/deploy.yml`: se dispara en cada push a `main`; prepara pnpm y Node.js 22 con caché, instala con `--frozen-lockfile`, ejecuta `pnpm run build` y publica `dist/` en GitHub Pages con `peaceiris/actions-gh-pages@v4` usando `GITHUB_TOKEN`.
-- `.github/workflows/checks_and_testings.yml`: se dispara en cada `pull_request`; prepara pnpm y Node.js 22 con caché, instala con `--frozen-lockfile`, descarga Chromium de Playwright con las dependencias del sistema y ejecuta `pnpm run validate`. Solo cuando la validación falla publica `playwright-report/` como artefacto.
+- `.github/workflows/checks_and_testings.yml`: se dispara en cada `pull_request`; los runs de la misma rama se agrupan con `concurrency` (un push nuevo cancela el anterior) y el job tiene `timeout-minutes: 15`. Corre dentro de `mcr.microsoft.com/playwright:v1.65.1-noble`, que ya trae Chromium y sus dependencias del sistema, así que no hay `apt` por run; la etiqueta debe coincidir con la versión de `@playwright/test`. Prepara pnpm y Node.js 22 con caché, instala con `--frozen-lockfile`, verifica que el navegador siga disponible y ejecuta `pnpm run validate`. Solo cuando la validación falla publica `playwright-report/` como artefacto.
 - Ambos workflows operan únicamente sobre el portafolio: no instalan ni ejecutan `agent-skills-installer/`.
 
 ## Convenciones del proyecto
