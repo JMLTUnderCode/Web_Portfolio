@@ -7,5 +7,6 @@
 *.webp binary
 *.ico binary
 *.glb binary
+*.pptx binary
 *.woff binary
 *.woff2 binary
