@@ -3,42 +3,39 @@ import type { Metric } from '../types';
 
 export const METRICS: Metric[] = [
     {
-        title: 'Most Used Languages',
+        title: 'Lenguajes más usados',
         img: `${BASE_URL}assets/images/metrics/metric-most-used-language.png`,
-        url: 'https://github-readme-stats.vercel.app/api/top-langs/?username=JMLTUnderCode&langs_count=20&include_all_commits=true&count_private=true&layout=compact&hide_border=true&theme=neon',
-        description:
-            "A list of the most used programming languages in the user's GitHub repositories.",
+        url: 'https://github-stats-extended.vercel.app/api/top-langs?username=JMLTUnderCode&langs_count=10&theme=great-gatsby',
+        description: 'Lenguajes con más código en los repositorios públicos del perfil.',
     },
     {
-        title: 'Trophies',
+        title: 'Trofeos',
         img: `${BASE_URL}assets/images/metrics/metric-trophies.png`,
-        url: 'https://github-profile-trophy.vercel.app/?username=JMLTUnderCode&theme=radical&no-frame=false&margin-w=4&column=4&theme=dark_lover&margin-w=15&margin-h=15',
-        description:
-            'A collection of trophies earned by the user for various achievements on GitHub.',
+        url: 'https://github-trophy-jagratadeb.vercel.app/?username=JMLTUnderCode&theme=radical&no-frame=false&margin-w=4&column=4&theme=dark_lover&margin-w=15&margin-h=15',
+        description: 'Logros otorgados al perfil por actividad y contribuciones en GitHub.',
     },
     {
-        title: 'Stats',
+        title: 'Estadísticas',
         img: `${BASE_URL}assets/images/metrics/metric-stats.png`,
-        url: 'https://github-readme-stats.vercel.app/api?username=JMLTUnderCode&include_all_commits=true&count_private=true&show_icons=true&line_height=20&theme=neon&hide_border=true&show=reviews,discussions_started,discussions_answered,prs_merged,prs_merged_percentage',
-        description:
-            "A summary of the user's GitHub statistics, including contributions, pull requests, and more.",
+        url: 'https://github-stats-extended.vercel.app/api?username=JMLTUnderCode&show=reviews%2Cdiscussions_started%2Cdiscussions_answered%2Cprs_merged%2Cprs_merged_percentage%2Cprs_commented%2Cprs_reviewed%2Cissues_commented%2Ccontributions%2Call_time_contribs&show_icons=true&include_all_commits=true&theme=vision-friendly-dark',
+        description: 'Resumen de commits, pull requests y revisiones del perfil.',
     },
     {
-        title: 'Streak',
+        title: 'Racha',
         img: `${BASE_URL}assets/images/metrics/metric-streak.png`,
-        url: 'https://github-readme-streak-stats.herokuapp.com?user=JMLTUnderCode&theme=neon&hide_border=true&date_format=M%20j%5B%2C%20Y%5D&mode=weekly',
-        description: "A representation of the user's GitHub contribution streak over time.",
+        url: 'https://github-readme-streak-stats.herokuapp.com?user=JMLTUnderCode&theme=vision-friendly-dark&border_radius=5&date_format=j%20M%5B%20Y%5D&mode=weekly&card_width=595&card_height=294',
+        description: 'Días consecutivos con actividad registrada en GitHub.',
     },
     {
-        title: 'Contributions',
+        title: 'Contribuciones',
         img: `${BASE_URL}assets/images/metrics/metric-contributions.png`,
-        url: 'https://github-contributor-stats.vercel.app/api?username=JMLTUnderCode&limit=20&theme=neon&combine_all_yearly_contributions=true&hide_border=true&order_by=contributions',
-        description: 'A list of the contributions made by the user across all repositories.',
+        url: `${BASE_URL}assets/images/metrics/contributions.png`,
+        description: 'Contribuciones del perfil ordenadas por repositorio.',
     },
     {
-        title: 'Contributions Graph',
+        title: 'Gráfica de actividad',
         img: `${BASE_URL}assets/images/metrics/metric-contributions-graph.png`,
-        url: 'https://github-readme-activity-graph.vercel.app/graph?username=JMLTUnderCode&theme=chartreuse-dark&hide_border=true&days=15',
-        description: "A visual representation of the user's GitHub activity over the past 15 days.",
+        url: 'https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=JMLTUnderCode&bg_color=000000&border_color=ffffff&title_color=d49404&color=d49404&line=d49404&point=d49404&area_color=d49404&area=true&grid=false&days=20&radius=5',
+        description: 'Actividad de commits de los últimos 15 días.',
     },
 ];

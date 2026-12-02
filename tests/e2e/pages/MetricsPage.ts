@@ -2,12 +2,12 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { AppPage, ROUTES } from './AppPage';
 
 export const METRIC_TITLES = [
-    'Most Used Languages',
-    'Trophies',
-    'Stats',
-    'Streak',
-    'Contributions',
-    'Contributions Graph',
+    'Lenguajes más usados',
+    'Trofeos',
+    'Estadísticas',
+    'Racha',
+    'Contribuciones',
+    'Gráfica de actividad',
 ] as const;
 
 export const FIRST_CARD_SELECTOR = '[data-page="github_metrics"] .metric-open-btn';
