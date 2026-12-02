@@ -10,7 +10,7 @@ export function Projects() {
         <article className={`pages projects${isActive ? ' active' : ''}`} data-page="projects">
             <header>
                 <SlideInRightOnScroll>
-                    <h2 className="h2 article-title">Projects</h2>
+                    <h2 className="h2 article-title">Proyectos</h2>
                 </SlideInRightOnScroll>
             </header>
 

@@ -23,7 +23,7 @@ describe('GitHub_Metrics', () => {
 
         expect(container.querySelector('[data-page="github_metrics"]')).toHaveClass('active');
         expect(container.querySelectorAll('.metric-open-btn')).toHaveLength(METRICS.length);
-        expect(screen.getByRole('heading', { name: 'Github Metrics' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Métricas de GitHub' })).toBeInTheDocument();
     });
 
     it('debe ocultar el loader de una tarjeta cuando su imagen carga', () => {
@@ -42,7 +42,7 @@ describe('GitHub_Metrics', () => {
         const user = userEvent.setup();
         const { container } = renderPage();
 
-        await user.click(screen.getByRole('button', { name: /Trophies/ }));
+        await user.click(screen.getByRole('button', { name: /Trofeos/ }));
 
         expect(document.body.style.overflow).toBe('hidden');
         const modalImage = container.querySelector('.metric-modal-img') as HTMLImageElement;

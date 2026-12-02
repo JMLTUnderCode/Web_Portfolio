@@ -6,14 +6,14 @@ test.describe('Navigation Bar', () => {
         const app = new AppPage(page);
         await page.goto('#/');
         await expect(page).toHaveURL(/#\/about$/);
-        await expect(app.navLink('About')).toHaveAttribute('aria-current', 'page');
+        await expect(app.navLink('Sobre mí')).toHaveAttribute('aria-current', 'page');
     });
 
     const routes = [
-        ['About', ROUTES.about],
-        ['Resume', ROUTES.resume],
-        ['Github Metrics', ROUTES.metrics],
-        ['Projects', ROUTES.projects],
+        ['Sobre mí', ROUTES.about],
+        ['Currículum', ROUTES.resume],
+        ['Métricas de GitHub', ROUTES.metrics],
+        ['Proyectos', ROUTES.projects],
     ] as const;
 
     for (const [name, route] of routes) {

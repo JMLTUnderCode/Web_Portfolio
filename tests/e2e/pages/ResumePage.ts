@@ -9,10 +9,10 @@ export class ResumePage extends AppPage {
 
     constructor(page: Page) {
         super(page);
-        this.heading = page.getByRole('heading', { level: 2, name: 'Resume' });
-        this.educationHeading = page.getByRole('heading', { level: 3, name: 'Education' });
-        this.experienceHeading = page.getByRole('heading', { level: 3, name: 'Experience' });
-        this.skillsHeading = page.getByRole('heading', { level: 3, name: 'My Skills' });
+        this.heading = page.getByRole('heading', { level: 2, name: 'Currículum' });
+        this.educationHeading = page.getByRole('heading', { level: 3, name: 'Educación' });
+        this.experienceHeading = page.getByRole('heading', { level: 3, name: 'Experiencia' });
+        this.skillsHeading = page.getByRole('heading', { level: 3, name: 'Mis habilidades' });
     }
 
     async goto() {

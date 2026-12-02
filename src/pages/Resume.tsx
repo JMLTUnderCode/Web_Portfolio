@@ -12,7 +12,7 @@ export function Resume() {
         <article className={`pages resume${isActive ? ' active' : ''}`} data-page="resume">
             <header>
                 <SlideInRightOnScroll>
-                    <h2 className="h2 article-title">Resume</h2>
+                    <h2 className="h2 article-title">Currículum</h2>
                 </SlideInRightOnScroll>
             </header>
             <Education />

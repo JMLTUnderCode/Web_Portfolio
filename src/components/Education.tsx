@@ -12,7 +12,7 @@ export function Education() {
                     <IoBookOutline />
                 </div>
                 <SlideInRightOnScroll>
-                    <h3 className="h3">Education</h3>
+                    <h3 className="h3">Educación</h3>
                 </SlideInRightOnScroll>
             </div>
             <ol className="timeline-list">

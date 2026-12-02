@@ -8,7 +8,7 @@ export function Description() {
         <>
             <header>
                 <SlideInRightOnScroll>
-                    <h2 className="h2 article-title">About me</h2>
+                    <h2 className="h2 article-title">Sobre mí</h2>
                 </SlideInRightOnScroll>
             </header>
 

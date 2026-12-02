@@ -29,7 +29,7 @@ export class HeaderComponent {
     async expectExpanded() {
         await expect(this.sidebar).toHaveClass(/active/);
         await expect(this.expandedContent).toBeVisible();
-        await expect(this.page.getByRole('link', { name: 'GitHub Profile' })).toBeVisible();
+        await expect(this.page.getByRole('link', { name: 'Perfil de GitHub' })).toBeVisible();
         await expect(this.emailLink).toBeVisible();
         await expect(this.phoneLink).toBeVisible();
     }

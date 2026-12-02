@@ -4,7 +4,7 @@ import { ProjectsList } from '../components/ProjectsList';
 import { CATEGORIES } from '../constants';
 
 export function FilterProjects() {
-    const [selectedCategory, setSelectedCategory] = React.useState('all');
+    const [selectedCategory, setSelectedCategory] = React.useState(CATEGORIES.ALL);
     const [ShowFilters, setShowFilters] = React.useState(false);
 
     const handleSelectionFilter = (category: string) => {

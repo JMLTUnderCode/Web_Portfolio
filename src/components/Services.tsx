@@ -7,7 +7,7 @@ export function Services() {
     return (
         <section className="service">
             <SlideInRightOnScroll>
-                <h3 className="h3 service-title">What I'm doing</h3>
+                <h3 className="h3 service-title">Lo que hago</h3>
             </SlideInRightOnScroll>
             <ul className="service-list">
                 {SERVICES.map((service) => (

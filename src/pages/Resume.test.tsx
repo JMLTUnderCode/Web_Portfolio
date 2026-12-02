@@ -17,10 +17,10 @@ describe('Resume', () => {
         const { container } = renderPage();
 
         expect(container.querySelector('[data-page="resume"]')).toHaveClass('active');
-        expect(screen.getByRole('heading', { name: 'Resume' })).toBeInTheDocument();
-        expect(screen.getByRole('heading', { name: 'Education' })).toBeInTheDocument();
-        expect(screen.getByRole('heading', { name: 'Experience' })).toBeInTheDocument();
-        expect(screen.getByRole('heading', { name: 'My Skills' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Currículum' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Educación' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Experiencia' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Mis habilidades' })).toBeInTheDocument();
     });
 
     it('debe renderizar todas las tarjetas de skills', () => {

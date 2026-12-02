@@ -36,7 +36,7 @@ describe('MetricModal', () => {
             />
         );
 
-        const image = screen.getByRole('img', { name: 'Metric Modal' });
+        const image = screen.getByRole('img', { name: 'Métrica' });
         expect(image).toBeVisible();
         expect(image).toHaveClass('show');
         expect(image).toHaveAttribute('src', 'https://example.test/metric.png');

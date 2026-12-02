@@ -56,31 +56,29 @@ describe('FilterProjects - filtrado por categoría', () => {
             Object.values(CATEGORIES).length
         );
 
-        await user.click(within(selectList).getByRole('button', { name: 'Web development' }));
-        expect(container.querySelector('[data-selecct-value]')).toHaveTextContent(
-            'Web development'
-        );
+        await user.click(within(selectList).getByRole('button', { name: 'Desarrollo web' }));
+        expect(container.querySelector('[data-selecct-value]')).toHaveTextContent('Desarrollo web');
         expect(container.querySelector('.select-list')).toBeNull();
         expect(select).not.toHaveClass('active');
         expect(container.querySelectorAll('[data-filter-item]')).toHaveLength(2);
         expect(
             within(screen.getByTestId('filter-list')).getByRole('button', {
-                name: 'Web development',
+                name: 'Desarrollo web',
             })
         ).toHaveClass('active');
     });
 
-    it('debe mostrar una lista vacía para una categoría sin proyectos', async () => {
+    it('debe filtrar proyectos al elegir la categoría Cursos', async () => {
         const user = userEvent.setup();
         const { container } = render(<FilterProjects />);
 
         await user.click(
             within(screen.getByTestId('filter-list')).getByRole('button', {
-                name: 'Udemy course',
+                name: 'Cursos',
             })
         );
 
-        expect(container.querySelectorAll('[data-filter-item]')).toHaveLength(0);
+        expect(container.querySelectorAll('[data-filter-item]')).toHaveLength(1);
     });
 
     it('debe abrir y cerrar el modal del proyecto restaurando el overflow', async () => {
@@ -95,12 +93,12 @@ describe('FilterProjects - filtrado por categoría', () => {
         expect(document.body.style.overflow).toBe('hidden');
         const modal = container.querySelector<HTMLElement>('.project-modal') as HTMLElement;
         expect(within(modal).getByRole('heading', { name: 'Portfolio Web' })).toBeInTheDocument();
-        expect(within(modal).getByText('State: Completed')).toBeInTheDocument();
+        expect(within(modal).getByText('Estado: Completado')).toBeInTheDocument();
         expect(within(modal).getByRole('link', { name: /github/i })).toHaveAttribute(
             'href',
             PROJECTS[0].githubUrl
         );
-        expect(within(modal).getByRole('link', { name: /live demo/i })).toHaveAttribute(
+        expect(within(modal).getByRole('link', { name: /demo en vivo/i })).toHaveAttribute(
             'href',
             PROJECTS[0].projectUrl
         );

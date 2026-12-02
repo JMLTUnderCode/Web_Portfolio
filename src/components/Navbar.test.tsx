@@ -13,8 +13,11 @@ describe('Navbar', () => {
         );
 
         expect(screen.getByRole('navigation')).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: 'About' })).toHaveClass('active');
-        expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
+        expect(screen.getByRole('link', { name: 'Sobre mí' })).toHaveClass('active');
+        expect(screen.getByRole('link', { name: 'Sobre mí' })).toHaveAttribute(
+            'aria-current',
+            'page'
+        );
     });
 
     it('debe actualizar la ruta activa al navegar', async () => {
@@ -25,13 +28,13 @@ describe('Navbar', () => {
             </MemoryRouter>
         );
 
-        await user.click(screen.getByRole('link', { name: 'Github Metrics' }));
+        await user.click(screen.getByRole('link', { name: 'Métricas de GitHub' }));
 
-        expect(screen.getByRole('link', { name: 'Github Metrics' })).toHaveClass('active');
-        expect(screen.getByRole('link', { name: 'Github Metrics' })).toHaveAttribute(
+        expect(screen.getByRole('link', { name: 'Métricas de GitHub' })).toHaveClass('active');
+        expect(screen.getByRole('link', { name: 'Métricas de GitHub' })).toHaveAttribute(
             'aria-current',
             'page'
         );
-        expect(screen.getByRole('link', { name: 'About' })).not.toHaveClass('active');
+        expect(screen.getByRole('link', { name: 'Sobre mí' })).not.toHaveClass('active');
     });
 });

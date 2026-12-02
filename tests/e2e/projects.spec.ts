@@ -9,15 +9,18 @@ test.describe('Projects Page', () => {
 
     test('carga el listado de proyectos', async ({ page }) => {
         const projects = new ProjectsPage(page);
-        await expect(projects.cards).toHaveCount(4);
+        await expect(projects.cards).toHaveCount(7);
         await expect(projects.card('Portfolio Web')).toBeVisible();
+        await expect(projects.card('ITBS Corp Notifier')).toBeVisible();
+        await expect(projects.card('Agent Skills Template')).toBeVisible();
+        await expect(projects.card('Skills Hub')).toBeVisible();
     });
 
     test('carga las imágenes locales', async ({ page }) => {
         const projects = new ProjectsPage(page);
         const images = projects.cards.locator('img');
 
-        await expect(images).toHaveCount(4);
+        await expect(images).toHaveCount(7);
         for (const image of await images.all()) {
             await expect
                 .poll(async () =>
@@ -32,8 +35,7 @@ test.describe('Projects Page', () => {
 
     test('el hover muestra el icono', async ({ page }) => {
         const projects = new ProjectsPage(page);
-        const card = projects.card('Portfolio Web');
-
+        const card = projects.card('ITBS Corp Notifier');
         await card.locator('.project-link').hover();
         await expect.poll(() => projects.getFirstIconOpacity()).toBeGreaterThan(0.95);
     });
@@ -44,28 +46,41 @@ test.describe('Projects Page', () => {
         await projects.closeModal();
     });
 
-    test('filtra por Web Development', async ({ page }) => {
+    test('filtra por Desarrollo web', async ({ page }) => {
         const projects = new ProjectsPage(page);
-        await projects.filterBy('Web development');
-        await expect(projects.categoryCards('web development')).toHaveCount(2);
+        await projects.filterBy('Desarrollo web');
+        await expect(projects.categoryCards('desarrollo web')).toHaveCount(2);
         await expect(projects.cards).toHaveCount(2);
     });
 
-    test('filtra por Game Development', async ({ page }) => {
+    test('filtra por Desarrollo de juegos', async ({ page }) => {
         const projects = new ProjectsPage(page);
-        await projects.filterBy('Game development');
-        await expect(projects.categoryCards('game development')).toHaveCount(1);
+        await projects.filterBy('Desarrollo de juegos');
+        await expect(projects.categoryCards('desarrollo de juegos')).toHaveCount(1);
         await expect(projects.card('Dexel Survival Dungeon')).toBeVisible();
+    });
+
+    test('filtra por Automatización', async ({ page }) => {
+        const projects = new ProjectsPage(page);
+        await projects.filterBy('Automatización');
+        await expect(projects.categoryCards('automatización')).toHaveCount(1);
+        await expect(projects.card('ITBS Corp Notifier')).toBeVisible();
+    });
+
+    test('filtra por Herramientas', async ({ page }) => {
+        const projects = new ProjectsPage(page);
+        await projects.filterBy('Herramientas');
+        await expect(projects.categoryCards('herramientas')).toHaveCount(2);
     });
 
     test('muestra títulos y categorías', async ({ page }) => {
         const projects = new ProjectsPage(page);
-        await expect(projects.cards.locator('.project-title')).toHaveCount(4);
-        await expect(projects.cards.locator('.project-category')).toHaveCount(4);
+        await expect(projects.cards.locator('.project-title')).toHaveCount(7);
+        await expect(projects.cards.locator('.project-category')).toHaveCount(7);
     });
 
     test('mantiene el listado en móvil @mobile', async ({ page }) => {
         const projects = new ProjectsPage(page);
-        await expect(projects.cards).toHaveCount(4);
+        await expect(projects.cards).toHaveCount(7);
     });
 });

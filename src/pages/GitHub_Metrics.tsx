@@ -40,7 +40,7 @@ export function GitHub_Metrics() {
         >
             <header>
                 <SlideInRightOnScroll>
-                    <h2 className="h2 article-title">Github Metrics</h2>
+                    <h2 className="h2 article-title">Métricas de GitHub</h2>
                 </SlideInRightOnScroll>
             </header>
             <section className="projects">
