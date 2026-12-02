@@ -2,7 +2,7 @@ import { IoSparklesOutline } from 'react-icons/io5';
 import FadeInUpOnScroll from '../components/animation/FadeInUpOnScroll';
 import SlideInRightOnScroll from '../components/animation/SlideInRightOnScroll';
 
-import { SKILLS } from '../data/skills';
+import { SKILLS_BY_LEVEL } from '../data/skills';
 
 export function Skills() {
     return (
@@ -12,13 +12,13 @@ export function Skills() {
                     <IoSparklesOutline />
                 </div>
                 <SlideInRightOnScroll>
-                    <h3 className="h3">My Skills</h3>
+                    <h3 className="h3">Mis habilidades</h3>
                 </SlideInRightOnScroll>
             </div>
 
             <ol className="timeline-list">
                 <section className="skill">
-                    {SKILLS.map((group) => (
+                    {SKILLS_BY_LEVEL.map((group) => (
                         <div key={group.category}>
                             <li className="timeline-item">
                                 <h4 className="h4 timeline-item-title">{group.category}</h4>

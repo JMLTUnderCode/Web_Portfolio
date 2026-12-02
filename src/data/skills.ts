@@ -1,6 +1,13 @@
 import { BASE_URL } from '../constants';
 import type { SkillGroup } from '../types.d';
 
+export const LEVEL_ORDER = ['Alto', 'Intermedio', 'Bajo'];
+
+const levelRank = (level: string) => {
+    const index = LEVEL_ORDER.indexOf(level);
+    return index === -1 ? LEVEL_ORDER.length : index;
+};
+
 export const SKILLS: SkillGroup[] = [
     {
         category: 'Lenguajes de Programación',
@@ -24,7 +31,7 @@ export const SKILLS: SkillGroup[] = [
                 tagClass: 'nivel-intermedio',
             },
             {
-                name: 'Latex',
+                name: 'LaTeX',
                 logo: `${BASE_URL}assets/logo/logo-latex.svg`,
                 level: 'Intermedio',
                 tagClass: 'nivel-intermedio',
@@ -42,7 +49,7 @@ export const SKILLS: SkillGroup[] = [
                 tagClass: 'nivel-bajo',
             },
             {
-                name: 'php',
+                name: 'PHP',
                 logo: `${BASE_URL}assets/logo/logo-php.svg`,
                 level: 'Bajo',
                 tagClass: 'nivel-bajo',
@@ -71,6 +78,12 @@ export const SKILLS: SkillGroup[] = [
                 tagClass: 'nivel-alto',
             },
             {
+                name: 'pnpm',
+                logo: `${BASE_URL}assets/logo/logo-pnpm.svg`,
+                level: 'Bajo',
+                tagClass: 'nivel-bajo',
+            },
+            {
                 name: 'Linux (Ubuntu)',
                 logo: `${BASE_URL}assets/logo/logo-linux.svg`,
                 level: 'Alto',
@@ -89,8 +102,8 @@ export const SKILLS: SkillGroup[] = [
                 tagClass: 'nivel-alto',
             },
             {
-                name: 'GitHub Copilot',
-                logo: `${BASE_URL}assets/logo/logo-copilot.svg`,
+                name: 'Antigravity',
+                logo: `${BASE_URL}assets/logo/logo-antigravity.svg`,
                 level: 'Intermedio',
                 tagClass: 'nivel-intermedio',
             },
@@ -99,6 +112,42 @@ export const SKILLS: SkillGroup[] = [
                 logo: `${BASE_URL}assets/logo/logo-django.svg`,
                 level: 'Intermedio',
                 tagClass: 'nivel-intermedio',
+            },
+            {
+                name: 'Docker',
+                logo: `${BASE_URL}assets/logo/logo-docker.svg`,
+                level: 'Intermedio',
+                tagClass: 'nivel-intermedio',
+            },
+            {
+                name: 'Docker Compose',
+                logo: `${BASE_URL}assets/logo/logo-dockercompose.svg`,
+                level: 'Intermedio',
+                tagClass: 'nivel-intermedio',
+            },
+            {
+                name: 'Celery',
+                logo: `${BASE_URL}assets/logo/logo-celery.svg`,
+                level: 'Bajo',
+                tagClass: 'nivel-bajo',
+            },
+            {
+                name: 'Redis',
+                logo: `${BASE_URL}assets/logo/logo-redis.svg`,
+                level: 'Bajo',
+                tagClass: 'nivel-bajo',
+            },
+            {
+                name: 'Playwright',
+                logo: `${BASE_URL}assets/logo/logo-playwright.svg`,
+                level: 'Bajo',
+                tagClass: 'nivel-bajo',
+            },
+            {
+                name: 'Biome',
+                logo: `${BASE_URL}assets/logo/logo-biome.svg`,
+                level: 'Bajo',
+                tagClass: 'nivel-bajo',
             },
             {
                 name: 'Postman',
@@ -115,12 +164,6 @@ export const SKILLS: SkillGroup[] = [
             {
                 name: 'Node.js',
                 logo: `${BASE_URL}assets/logo/logo-nodejs.svg`,
-                level: 'Bajo',
-                tagClass: 'nivel-bajo',
-            },
-            {
-                name: 'Express.js',
-                logo: `${BASE_URL}assets/logo/logo-expressjs.svg`,
                 level: 'Bajo',
                 tagClass: 'nivel-bajo',
             },
@@ -198,3 +241,12 @@ export const SKILLS: SkillGroup[] = [
         ],
     },
 ];
+
+/**
+ * Vista de las habilidades ordenada por nivel: Alto, luego Intermedio y al final Bajo.
+ * El orden es estable, así que dentro de un mismo nivel se conserva el orden de definición.
+ */
+export const SKILLS_BY_LEVEL: SkillGroup[] = SKILLS.map((group) => ({
+    ...group,
+    skills: [...group.skills].sort((a, b) => levelRank(a.level) - levelRank(b.level)),
+}));
