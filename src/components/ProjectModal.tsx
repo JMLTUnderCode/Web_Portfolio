@@ -1,5 +1,6 @@
 import { IoClose, IoGlobeOutline, IoLogoGithub } from 'react-icons/io5';
 import type { Project } from '../types.d';
+import { formatLongDate } from '../utils/date';
 import ZoomInUp from './animation/BackInDown';
 import ZoomOutDown from './animation/BackOutDown';
 
@@ -31,8 +32,10 @@ function ProjectModalContent({ project, handleCloseModal }: ProjectModalContentP
             <div className="project-modal-content">
                 <h3 className="project-modal-title">{project.title}</h3>
                 <p className="project-modal-text">{project.description}</p>
-                <p className="project-modal-state">State: {project.state}</p>
-                <p className="project-modal-last-update">Last Update: {project.last_update}</p>
+                <p className="project-modal-state">Estado: {project.state}</p>
+                <p className="project-modal-last-update">
+                    Última actualización: {formatLongDate(project.last_update)}
+                </p>
 
                 <div className="project-modal-links">
                     {project.githubUrl && (
@@ -52,7 +55,7 @@ function ProjectModalContent({ project, handleCloseModal }: ProjectModalContentP
                             rel="noopener noreferrer"
                             className="project-modal-link"
                         >
-                            <IoGlobeOutline size={20} /> Live Demo
+                            <IoGlobeOutline size={20} /> Demo en vivo
                         </a>
                     )}
                 </div>
