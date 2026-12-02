@@ -12,7 +12,7 @@ export function Experience() {
                     <IoBriefcaseOutline />
                 </div>
                 <SlideInRightOnScroll>
-                    <h3 className="h3">Experience</h3>
+                    <h3 className="h3">Experiencia</h3>
                 </SlideInRightOnScroll>
             </div>
 

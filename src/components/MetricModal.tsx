@@ -43,7 +43,7 @@ export function MetricModal({
             <img
                 className={`metric-modal-img${imgLoaded ? ' show' : ''}`}
                 src={modalUrl}
-                alt="Metric Modal"
+                alt="Métrica"
                 style={{ display: imgLoaded ? 'block' : 'none' }}
                 onLoad={() => setImgLoaded(true)}
             />

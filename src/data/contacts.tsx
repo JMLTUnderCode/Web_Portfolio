@@ -8,7 +8,7 @@ import {
 export const CONTACTS = [
     {
         icon: <IoMailOutline />,
-        title: 'Email',
+        title: 'Correo',
         value: (
             <a href="mailto:juniormiguel08062@gmail.com" className="contact-link">
                 juniormiguel08062@gmail.com
@@ -17,7 +17,7 @@ export const CONTACTS = [
     },
     {
         icon: <IoPhonePortraitOutline />,
-        title: 'Phone',
+        title: 'Teléfono',
         value: (
             <a href="tel:+584120247180" className="contact-link">
                 +58 (412) 024-7180
@@ -26,12 +26,12 @@ export const CONTACTS = [
     },
     {
         icon: <IoCalendarOutline />,
-        title: 'Birthday',
-        value: <time dateTime="1999-06-08">June 08, 1999</time>,
+        title: 'Cumpleaños',
+        value: <time dateTime="1999-06-08">08 de junio de 1999</time>,
     },
     {
         icon: <IoLocationOutline />,
-        title: 'Location',
-        value: <address>Charallave, Miranda, Venezuela</address>,
+        title: 'Ubicación',
+        value: <address>Caracas, Miranda, Venezuela</address>,
     },
 ];

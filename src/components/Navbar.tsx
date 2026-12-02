@@ -9,19 +9,19 @@ type Pages = {
 const pages: Pages[] = [
     {
         url: 'about',
-        name: 'About',
+        name: 'Sobre mí',
     },
     {
         url: 'resume',
-        name: 'Resume',
+        name: 'Currículum',
     },
     {
         url: 'github_metrics',
-        name: 'Github Metrics',
+        name: 'Métricas de GitHub',
     },
     {
         url: 'projects',
-        name: 'Projects',
+        name: 'Proyectos',
     },
 ];
 

@@ -32,7 +32,7 @@ const Header: React.FC = () => {
                     <h1 className="name" title="Junior M. Lara T.">
                         Junior M. Lara T.
                     </h1>
-                    <p className="title">FullStack and Software Developer</p>
+                    <p className="title">Desarrollador de software | Automatizaciones</p>
                 </div>
                 <button
                     className="info_more-btn"
@@ -40,7 +40,7 @@ const Header: React.FC = () => {
                     onClick={handleSidebarToggle}
                     type="button"
                 >
-                    <span>Show Contacts</span>
+                    <span>Mostrar contactos</span>
                     <IoChevronDown />
                 </button>
             </div>
