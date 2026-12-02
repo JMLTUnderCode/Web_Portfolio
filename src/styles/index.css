@@ -234,6 +234,14 @@ article.active {
   animation: fade 0.5s ease backwards;
 }
 
+/* === INICIO CAMBIO: Se elimina el margen inferior del último bloque de la tarjeta - 2026-12-02 (JMLTUnderCode) === */
+/* Evita el espacio muerto al final del scroll entre el contenido y el borde de la tarjeta. */
+article>:last-child {
+  margin-bottom: 0;
+}
+
+/* === FIN CAMBIO === */
+
 @keyframes fade {
   0% {
     opacity: 0;
@@ -623,8 +631,18 @@ main {
   padding: 20px;
   border-radius: 14px;
   box-shadow: var(--shadow-2);
+  /* === INICIO CAMBIO: Alto uniforme en tarjetas de servicios - 2026-12-02 (JMLTUnderCode) === */
+  height: 100%;
+  /* === FIN CAMBIO === */
   z-index: 1;
 }
+
+/* === INICIO CAMBIO: El contenedor animado ocupa todo el alto de la fila - 2026-12-02 (JMLTUnderCode) === */
+.service-list>.animated-on-scroll {
+  height: 100%;
+}
+
+/* === FIN CAMBIO === */
 
 .service-item::before {
   content: "";
@@ -2257,6 +2275,52 @@ textarea.form-input::-webkit-resizer {
 
 
 
+/*-----------------------------------*\
+  #NAVBAR MÓVIL
+\*-----------------------------------*/
+
+/* === INICIO CAMBIO: Barra de navegación siempre visible en móvil - 2026-12-02 (JMLTUnderCode) === */
+/* La barra deja de anclarse al borde inferior. iOS Safari y Chrome en iOS calculan
+   `bottom` contra un viewport obsoleto cuando la barra del navegador se expande, así que
+   la barra quedaba oculta por la barra del navegador hasta hacer scroll o cambiar de
+   página. Anclada arriba no depende de esa barra y sigue presente al recargar. */
+@media (max-width: 1023.98px) {
+
+  main {
+    display: flex;
+    flex-direction: column;
+    /* Ya no hay barra fija inferior cuyo espacio haya que reservar al final */
+    margin-bottom: 15px;
+  }
+
+  /* Deja de crear caja para que la barra se ordene por encima del perfil */
+  .main-content {
+    display: contents;
+  }
+
+  /* La barra ocupa su propia altura en el flujo, así que el contenido arranca
+     debajo sin valores fijos y nunca queda tapado, aun cuando los enlaces
+     ocupan dos filas en pantallas angostas. */
+  .navbar {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    order: -1;
+    width: auto;
+    margin: 0 -12px 10px;
+    border-radius: 0 0 12px 12px;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+}
+
+/* === FIN CAMBIO === */
+
+
+
+
+
 /**
  * responsive larger than 1024px screen
  */
@@ -2298,11 +2362,15 @@ textarea.form-input::-webkit-resizer {
    */
 
   main {
-    margin-bottom: 60px;
+    /* === INICIO CAMBIO: Menos espacio inferior sin barra fija - 2026-12-02 (JMLTUnderCode) === */
+    margin-bottom: 30px;
+    /* === FIN CAMBIO === */
   }
 
   .main-content {
     position: relative;
+    display: flex;
+    flex-direction: column;
     width: max-content;
     margin: auto;
     transition: var(--transition-2);
@@ -2314,21 +2382,33 @@ textarea.form-input::-webkit-resizer {
    * NAVBAR
    */
 
+  /* === INICIO CAMBIO: Barra superpuesta y fija sobre la tarjeta - 2026-12-02 (JMLTUnderCode) === */
+  /* Vuelve al enfoque de barra sobre el bloque de página: se pega arriba y el contenido
+     de la tarjeta es el único que se desplaza. El margen negativo hace que la tarjeta
+     suba por debajo de la barra. */
   .navbar {
-    position: absolute;
-    bottom: auto;
-    top: 0;
-    left: auto;
-    right: 0;
+    position: sticky;
+    top: 20px;
+    align-self: flex-end;
     width: max-content;
-    border-radius: 0 20px;
-    padding: 0 20px;
-    box-shadow: none;
+    margin-bottom: -65px;
+    border-radius: 12px;
+    padding: 0 10px;
+    box-shadow: var(--shadow-1);
+    z-index: 6;
   }
 
+  /* Espacio superior para que el título del artículo no quede bajo la barra */
+  article {
+    padding-top: 92px;
+  }
+
+  /* === FIN CAMBIO === */
+
   .navbar-list {
+    justify-content: flex-end;
     gap: 30px;
-    padding: 0 20px;
+    padding: 0 10px;
   }
 
   .navbar-link {
@@ -2345,6 +2425,9 @@ textarea.form-input::-webkit-resizer {
 
   .service-list {
     grid-template-columns: 1fr 1fr;
+    /* === INICIO CAMBIO: Todas las filas adoptan el alto de la tarjeta más larga - 2026-12-02 (JMLTUnderCode) === */
+    grid-auto-rows: 1fr;
+    /* === FIN CAMBIO === */
     gap: 20px 25px;
   }
 
