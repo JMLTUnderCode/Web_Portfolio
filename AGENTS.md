@@ -15,7 +15,6 @@ Define el comportamiento portable del agente. Los hechos del repositorio van en 
 - Preserva configuración y archivos existentes; no reformatees ni hagas cambios no pedidos.
 - Prioridad: instrucción del usuario > `AGENTS.md` > `CONTEXTO.md` > skills > convenciones del lenguaje.
 - Activa una skill solo cuando su descripción coincida con la tarea o el usuario la pida.
-- Alcance del portafolio: los comandos, la configuración y el análisis excluyen `agent-skills-installer/`. Es un proyecto independiente (instalador de skills) con su propio `package.json`, lockfile y Biome; no mezcles su contenido ni sus comandos con los del portafolio y trabaja en él solo cuando el usuario lo pida explícitamente, desde su propia carpeta.
 
 ## Razonamiento
 
@@ -56,7 +55,9 @@ Usa `global` por defecto. `local` solo si el usuario lo decide.
 | VS Code Copilot | `~/.copilot/skills`            | `./.github/copilot/skills`     |
 | Codex           | `~/.codex/skills`              | `./.codex/skills`              |
 | Windsurf        | `~/.codeium/windsurf/skills`   | `./.windsurf/skills`           |
-| Antigravity     | `~/.gemini/antigravity/skills` | `./.gemini/antigravity/skills` |
+| Antigravity     | `~/.gemini/config/skills`      | `./.agents/skills`             |
+| General Agents  | `~/.agents/skills`             | `./.agents/skills`             |
+| Codebuff        | `~/.agents/skills`             | `./.agents/skills`             |
 
 ## Instalación de skills
 

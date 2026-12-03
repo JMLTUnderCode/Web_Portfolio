@@ -35,18 +35,22 @@ pnpm run setup
 
 ## Alcance de instalación
 
-| Agente          | Global (recomendado)           | Local (raíz del proyecto)      |
-| --------------- | ------------------------------ | ------------------------------ |
-| Claude Code     | `~/.claude/skills`             | `./.claude/skills`             |
-| OpenCode        | `~/.config/opencode/skills`    | `./.opencode/skills`           |
-| Gemini CLI      | `~/.gemini/skills`             | `./.gemini/skills`             |
-| Cursor          | `~/.cursor/skills`             | `./.cursor/skills`             |
-| VS Code Copilot | `~/.copilot/skills`            | `./.github/copilot/skills`     |
-| Codex           | `~/.codex/skills`              | `./.codex/skills`              |
-| Windsurf        | `~/.codeium/windsurf/skills`   | `./.windsurf/skills`           |
-| Antigravity     | `~/.gemini/antigravity/skills` | `./.gemini/antigravity/skills` |
+| Agente          | Global (recomendado)         | Local (raíz del proyecto)  |
+| --------------- | ---------------------------- | -------------------------- |
+| Claude Code     | `~/.claude/skills`           | `./.claude/skills`         |
+| OpenCode        | `~/.config/opencode/skills`  | `./.opencode/skills`       |
+| Gemini CLI      | `~/.gemini/skills`           | `./.gemini/skills`         |
+| Cursor          | `~/.cursor/skills`           | `./.cursor/skills`         |
+| VS Code Copilot | `~/.copilot/skills`          | `./.github/copilot/skills` |
+| Codex           | `~/.codex/skills`            | `./.codex/skills`          |
+| Windsurf        | `~/.codeium/windsurf/skills` | `./.windsurf/skills`       |
+| Antigravity     | `~/.gemini/config/skills`    | `./.agents/skills`         |
+| General Agents  | `~/.agents/skills`           | `./.agents/skills`         |
+| Codebuff        | `~/.agents/skills`           | `./.agents/skills`         |
 
 El alcance `local` se resuelve desde la raíz del proyecto (carpeta padre de `agent-skills-installer/`), aunque el comando se ejecute dentro de `agent-skills-installer/`.
+
+`General Agents` es la convención genérica `~/.agents/skills` para cualquier agente que lea skills desde ese directorio. `Codebuff` usa la misma ruta; ambas entradas existen para que el instalador muestre el nombre del agente que realmente vas a usar.
 
 ## Política de conflictos
 
@@ -67,16 +71,16 @@ Ejecuta desde `agent-skills-installer/`:
 pnpm run setup -- --agent opencode --scope global --skills python-pro,typescript-pro --overwrite
 ```
 
-| Flag              | Descripción                                                                                             |
-| ----------------- | ------------------------------------------------------------------------------------------------------- |
-| `--agent`         | ID del agente (`claude`, `opencode`, `gemini`, `cursor`, `copilot`, `codex`, `windsurf`, `antigravity`) |
-| `--scope`         | `global`, `local` o `both`                                                                              |
-| `--skills`        | Lista CSV de skill IDs                                                                                  |
-| `--ref`           | Rama/tag de `skills-hub` (default `main`)                                                               |
-| `--overwrite`     | Sobrescribe skills existentes                                                                           |
-| `--skip-existing` | Omite skills existentes                                                                                 |
-| `--cleanup`       | Elimina `node_modules` dentro de `agent-skills-installer/`                                              |
-| `--yes`           | Confirma la limpieza en modo no interactivo                                                             |
+| Flag              | Descripción                                                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `--agent`         | ID del agente (`claude`, `opencode`, `gemini`, `cursor`, `copilot`, `codex`, `windsurf`, `antigravity`, `general`, `codebuff`) |
+| `--scope`         | `global`, `local` o `both`                                                                                                     |
+| `--skills`        | Lista CSV de skill IDs                                                                                                         |
+| `--ref`           | Rama/tag de `skills-hub` (default `main`)                                                                                      |
+| `--overwrite`     | Sobrescribe skills existentes                                                                                                  |
+| `--skip-existing` | Omite skills existentes                                                                                                        |
+| `--cleanup`       | Elimina `node_modules` dentro de `agent-skills-installer/`                                                                     |
+| `--yes`           | Confirma la limpieza en modo no interactivo                                                                                    |
 
 ## Limpieza opcional
 
@@ -104,13 +108,26 @@ El instalador se mantiene en `agent-skills-installer/`. Para agregar más skills
 
 ## Verificación de desarrollo
 
-Ejecuta desde `agent-skills-installer/`:
+Antes de commitear o abrir un PR, ejecuta desde `agent-skills-installer/`:
 
 ```bash
+pnpm run validate
+```
+
+`validate` encadena tres fases y se detiene en la primera que falle: `pnpm install`, `pnpm run check:fix` (formato y lint con Biome) y `pnpm run test`. Solo si las tres pasan se imprime el cuadro `Aprobado`; ante un fallo muestra el detalle del comando y devuelve código distinto de cero.
+
+El workflow `Validate` corre el mismo script en cada PR hacia `main` que toque `agent-skills-installer/**` o el propio workflow, así que el resultado local y el de CI coinciden.
+
+Comandos individuales:
+
+```bash
+pnpm install
 pnpm run check
 pnpm run check:fix
-pnpm test
+pnpm run test
 ```
+
+El repositorio fija finales de línea LF con `.gitattributes`, por lo que Biome no reporta diferencias de formato según el sistema operativo. Si tu clon es anterior a ese archivo, ejecuta una vez `git add --renormalize .`.
 
 ## Troubleshooting
 
