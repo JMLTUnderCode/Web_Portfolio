@@ -3,12 +3,16 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import { METRICS } from '../data/metrics';
+import { LanguageProvider } from '../i18n';
 import { GitHub_Metrics } from './GitHub_Metrics';
 
 function renderPage() {
+    window.localStorage.setItem('portfolio:lang', 'es');
     return render(
         <MemoryRouter initialEntries={['/github_metrics']}>
-            <GitHub_Metrics />
+            <LanguageProvider>
+                <GitHub_Metrics />
+            </LanguageProvider>
         </MemoryRouter>
     );
 }
@@ -58,5 +62,17 @@ describe('GitHub_Metrics', () => {
             timeout: 1000,
         });
         expect(document.body.style.overflow).toBe('');
+    });
+
+    it('debe renderizar en inglés', () => {
+        window.localStorage.setItem('portfolio:lang', 'en');
+        const { container } = render(
+            <MemoryRouter initialEntries={['/github_metrics']}>
+                <LanguageProvider>
+                    <GitHub_Metrics />
+                </LanguageProvider>
+            </MemoryRouter>
+        );
+        expect(container.querySelector('[data-page="github_metrics"]')).toBeInTheDocument();
     });
 });

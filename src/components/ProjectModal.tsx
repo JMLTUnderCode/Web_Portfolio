@@ -1,4 +1,5 @@
 import { IoClose, IoGlobeOutline, IoLogoGithub } from 'react-icons/io5';
+import { useLanguage } from '../i18n';
 import type { Project } from '../types.d';
 import { formatLongDate } from '../utils/date';
 import ZoomInUp from './animation/BackInDown';
@@ -15,7 +16,13 @@ interface ProjectModalContentProps {
     handleCloseModal: () => void;
 }
 
+/** Contenido detallado de un proyecto dentro del modal. */
 function ProjectModalContent({ project, handleCloseModal }: ProjectModalContentProps) {
+    const { lang } = useLanguage();
+    const title = lang === 'en' ? (project.titleEn ?? project.title) : project.title;
+    const description =
+        lang === 'en' ? (project.descriptionEn ?? project.description) : project.description;
+    const state = lang === 'en' ? (project.stateEn ?? project.state) : project.state;
     return (
         <div
             className="project-modal"
@@ -30,11 +37,14 @@ function ProjectModalContent({ project, handleCloseModal }: ProjectModalContentP
             </button>
 
             <div className="project-modal-content">
-                <h3 className="project-modal-title">{project.title}</h3>
-                <p className="project-modal-text">{project.description}</p>
-                <p className="project-modal-state">Estado: {project.state}</p>
+                <h3 className="project-modal-title">{title}</h3>
+                <p className="project-modal-text">{description}</p>
+                <p className="project-modal-state">
+                    {lang === 'en' ? 'Status' : 'Estado'}: {state}
+                </p>
                 <p className="project-modal-last-update">
-                    Última actualización: {formatLongDate(project.last_update)}
+                    {lang === 'en' ? 'Last update' : 'Última actualización'}:{' '}
+                    {formatLongDate(project.last_update, lang)}
                 </p>
 
                 <div className="project-modal-links">
@@ -55,7 +65,8 @@ function ProjectModalContent({ project, handleCloseModal }: ProjectModalContentP
                             rel="noopener noreferrer"
                             className="project-modal-link"
                         >
-                            <IoGlobeOutline size={20} /> Demo en vivo
+                            <IoGlobeOutline size={20} />{' '}
+                            {lang === 'en' ? 'Live demo' : 'Demo en vivo'}
                         </a>
                     )}
                 </div>
@@ -64,6 +75,7 @@ function ProjectModalContent({ project, handleCloseModal }: ProjectModalContentP
     );
 }
 
+/** Modal de detalle de proyecto con animaciones de apertura y cierre. */
 export function ProjectModal({ project, isClosing, handleCloseModal }: ProjectModalProps) {
     if (!project) return null;
 

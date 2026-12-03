@@ -2,6 +2,7 @@
 import { Trefoil } from 'ldrs/react';
 import { IoClose } from 'react-icons/io5';
 import 'ldrs/react/Trefoil.css';
+import { useLanguage } from '../i18n';
 
 interface MetricModalProps {
     modalUrl: string;
@@ -10,12 +11,14 @@ interface MetricModalProps {
     setImgLoaded: (loaded: boolean) => void;
 }
 
+/** Modal con la imagen ampliada de una métrica de GitHub. */
 export function MetricModal({
     modalUrl,
     imgLoaded,
     handleCloseModal,
     setImgLoaded,
 }: MetricModalProps) {
+    const { lang } = useLanguage();
     return (
         <div
             className="metric-modal"
@@ -43,7 +46,7 @@ export function MetricModal({
             <img
                 className={`metric-modal-img${imgLoaded ? ' show' : ''}`}
                 src={modalUrl}
-                alt="Métrica"
+                alt={lang === 'en' ? 'Metric' : 'Métrica'}
                 style={{ display: imgLoaded ? 'block' : 'none' }}
                 onLoad={() => setImgLoaded(true)}
             />

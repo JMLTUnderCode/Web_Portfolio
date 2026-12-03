@@ -1,5 +1,6 @@
 import React from 'react';
 import { IoChevronDown } from 'react-icons/io5';
+import { useLanguage } from '../i18n';
 import { ContactMenu } from './ContactMenu';
 import { SocialMenu } from './SocialMenu';
 
@@ -11,8 +12,10 @@ const AvatarSkeleton = () => (
     </div>
 );
 
+/** Barra lateral con avatar 3D, identidad y contactos. */
 const Header: React.FC = () => {
     const sidebarRef = React.useRef<HTMLElement>(null);
+    const { t } = useLanguage();
 
     const handleSidebarToggle = () => {
         if (sidebarRef.current) {
@@ -32,7 +35,7 @@ const Header: React.FC = () => {
                     <h1 className="name" title="Junior M. Lara T.">
                         Junior M. Lara T.
                     </h1>
-                    <p className="title">Desarrollador de software | Automatizaciones</p>
+                    <p className="title">{t('header.title')}</p>
                 </div>
                 <button
                     className="info_more-btn"
@@ -40,7 +43,7 @@ const Header: React.FC = () => {
                     onClick={handleSidebarToggle}
                     type="button"
                 >
-                    <span>Mostrar contactos</span>
+                    <span>{t('header.showContacts')}</span>
                     <IoChevronDown />
                 </button>
             </div>

@@ -6,6 +6,7 @@ interface SlideInRightOnScrollProps {
     className?: string;
 }
 
+/** Anima a sus hijos con `slideInRight` cuando entran en el viewport. */
 const SlideInRightOnScroll: React.FC<SlideInRightOnScrollProps> = ({
     children,
     className = '',

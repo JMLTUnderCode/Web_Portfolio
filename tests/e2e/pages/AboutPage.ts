@@ -7,8 +7,8 @@ export class AboutPage extends AppPage {
 
     constructor(page: Page) {
         super(page);
-        this.heading = page.getByRole('heading', { level: 2, name: 'Sobre mí' });
-        this.serviceHeading = page.getByRole('heading', { level: 3, name: 'Lo que hago' });
+        this.heading = page.getByRole('heading', { level: 2, name: 'About me' });
+        this.serviceHeading = page.getByRole('heading', { level: 3, name: 'What I do' });
     }
 
     async goto() {

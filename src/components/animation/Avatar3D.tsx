@@ -6,6 +6,7 @@ import '../../styles/Avatar3D.css';
 
 const BASE_URL = import.meta.env.BASE_URL;
 
+/** Limita un valor al rango cerrado [min, max]. */
 function clamp(value: number, min: number, max: number): number {
     return Math.max(min, Math.min(max, value));
 }
@@ -14,6 +15,7 @@ interface AvatarModelProps {
     canvasRef: React.RefObject<HTMLDivElement | null>;
 }
 
+/** Carga el modelo GLB, reproduce su animación Idle y lo orienta con el cursor. */
 function AvatarModel({ canvasRef }: AvatarModelProps) {
     const gltf = useGLTF(`${BASE_URL}assets/images/avatar.glb`);
     const { actions } = useAnimations(gltf.animations, gltf.scene);
@@ -64,6 +66,7 @@ function AvatarModel({ canvasRef }: AvatarModelProps) {
     );
 }
 
+/** Avatar 3D con animación de entrada y seguimiento suave del cursor. */
 export default function Avatar3D() {
     const canvasRef = useRef<HTMLDivElement>(null);
     const [animate, setAnimate] = useState(false);

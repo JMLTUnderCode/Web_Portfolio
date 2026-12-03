@@ -1,6 +1,7 @@
 import { BASE_URL } from '../constants';
 import type { SkillGroup } from '../types.d';
 
+/** Orden de niveles usado para clasificar y ordenar habilidades. */
 export const LEVEL_ORDER = ['Alto', 'Intermedio', 'Bajo'];
 
 const levelRank = (level: string) => {
@@ -11,6 +12,7 @@ const levelRank = (level: string) => {
 export const SKILLS: SkillGroup[] = [
     {
         category: 'Lenguajes de Programación',
+        categoryEn: 'Programming Languages',
         skills: [
             {
                 name: 'C++',
@@ -70,6 +72,7 @@ export const SKILLS: SkillGroup[] = [
     },
     {
         category: 'Frameworks, Librerías y Herramientas',
+        categoryEn: 'Frameworks, Libraries and Tools',
         skills: [
             {
                 name: 'Visual Studio Code',
@@ -195,6 +198,7 @@ export const SKILLS: SkillGroup[] = [
     },
     {
         category: 'Servicios Web y Bases de Datos',
+        categoryEn: 'Web Services and Databases',
         skills: [
             {
                 name: 'GitHub Pages',
