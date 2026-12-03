@@ -35,8 +35,9 @@ export class ProjectsPage extends AppPage {
     }
 
     async filterBy(label: string) {
+        await this.page.locator('[data-page="projects"] [data-select]').click();
         await this.page
-            .getByTestId('filter-list')
+            .locator('[data-page="projects"] .select-list')
             .getByRole('button', { name: label, exact: true })
             .click();
     }
