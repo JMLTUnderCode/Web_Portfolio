@@ -113,7 +113,7 @@ describe('FilterProjects - filtrado por categoría', () => {
 
     it('debe abrir y cerrar el modal del proyecto restaurando el overflow', async () => {
         const user = userEvent.setup();
-        const { container } = render(
+        render(
             <LanguageProvider>
                 <FilterProjects />
             </LanguageProvider>
@@ -125,7 +125,7 @@ describe('FilterProjects - filtrado por categoría', () => {
         await user.click(projectLink);
 
         expect(document.body.style.overflow).toBe('hidden');
-        const modal = container.querySelector<HTMLElement>('.project-modal') as HTMLElement;
+        const modal = document.querySelector<HTMLElement>('.project-modal') as HTMLElement;
         expect(within(modal).getByRole('heading', { name: 'Portfolio Web' })).toBeInTheDocument();
         expect(within(modal).getByText('Estado: Completado')).toBeInTheDocument();
         expect(within(modal).getByRole('link', { name: /github/i })).toHaveAttribute(
@@ -138,7 +138,7 @@ describe('FilterProjects - filtrado por categoría', () => {
         );
 
         await user.click(within(modal).getByRole('button'));
-        await waitFor(() => expect(container.querySelector('.project-modal')).toBeNull(), {
+        await waitFor(() => expect(document.querySelector('.project-modal')).toBeNull(), {
             timeout: 1000,
         });
         expect(document.body.style.overflow).toBe('');

@@ -56,6 +56,7 @@ test.describe('GitHub Metrics', () => {
 
         const metrics = new MetricsPage(page);
         await metrics.openFirstModal();
+        await expect.poll(() => metrics.modalCoversNavbar()).toBe(true);
         await metrics.closeModal();
     });
 });

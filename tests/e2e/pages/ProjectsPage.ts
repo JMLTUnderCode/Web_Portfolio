@@ -13,9 +13,9 @@ export class ProjectsPage extends AppPage {
     constructor(page: Page) {
         super(page);
         this.cards = page.locator('[data-page="projects"] [data-filter-item]');
-        this.overlay = page.locator('[data-page="projects"] .metric-modal-overlay');
-        this.modal = page.locator('[data-page="projects"] .project-modal');
-        this.modalTitle = page.locator('[data-page="projects"] .project-modal-title');
+        this.overlay = page.locator('.metric-modal-overlay');
+        this.modal = page.locator('.project-modal');
+        this.modalTitle = page.locator('.project-modal-title');
     }
 
     async goto() {

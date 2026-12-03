@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { IoClose, IoGlobeOutline, IoLogoGithub } from 'react-icons/io5';
 import { useLanguage } from '../i18n';
 import type { Project } from '../types.d';
@@ -79,7 +80,9 @@ function ProjectModalContent({ project, handleCloseModal }: ProjectModalContentP
 export function ProjectModal({ project, isClosing, handleCloseModal }: ProjectModalProps) {
     if (!project) return null;
 
-    return (
+    // El portal saca la modal del contexto de apilamiento de `article` para que
+    // quede por encima del navbar, que también usa z-index.
+    return createPortal(
         <div
             className="metric-modal-overlay"
             onClick={handleCloseModal}
@@ -97,6 +100,7 @@ export function ProjectModal({ project, isClosing, handleCloseModal }: ProjectMo
                     <ProjectModalContent project={project} handleCloseModal={handleCloseModal} />
                 </ZoomInUp>
             )}
-        </div>
+        </div>,
+        document.body
     );
 }

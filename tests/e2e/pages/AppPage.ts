@@ -28,6 +28,22 @@ export class AppPage {
         return this.navbar.getByRole('link', { name, exact: true });
     }
 
+    /** Comprueba que la modal quede por encima del navbar en el punto central de este. */
+    async modalCoversNavbar() {
+        return this.page.evaluate(() => {
+            const navbar = document.querySelector('.navbar');
+            const overlay = document.querySelector('.metric-modal-overlay');
+            if (!navbar || !overlay) return false;
+
+            const rect = navbar.getBoundingClientRect();
+            const topElement = document.elementFromPoint(
+                rect.left + rect.width / 2,
+                rect.top + rect.height / 2
+            );
+            return topElement !== null && overlay.contains(topElement);
+        });
+    }
+
     async navigateTo(name: string, route: string) {
         await this.navLink(name).click();
         await expect(this.page).toHaveURL(new RegExp(`#${route}$`));
