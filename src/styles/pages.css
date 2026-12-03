@@ -1,0 +1,91 @@
+/**
+ * pages.css — estilos propios de About, Resume, Projects y GitHub Metrics.
+ * Orden: se importa después de components.css para ajustar contenedores de página
+ * sin alterar las reglas base de los componentes.
+ */
+
+
+
+
+
+
+/*-----------------------------------*\
+  #ABOUT
+\*-----------------------------------*/
+
+.about .article-title {
+  margin-bottom: 15px;
+}
+
+.about-text {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.6;
+}
+
+/* === INICIO CAMBIO: Ajuste de aliniacion de párrafos de .about-text - 2025-08-06 (JMLTUnderCode) === */
+.about-text p {
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+/* === FIN CAMBIO === */
+
+
+/**
+ * #service 
+ */
+
+.service {
+  margin-bottom: 35px;
+}
+
+.service-title {
+  margin-bottom: 20px;
+}
+
+.service-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* === INICIO CAMBIO: El contenedor animado ocupa todo el alto de la fila - 2026-12-02 (JMLTUnderCode) === */
+.service-list>.animated-on-scroll {
+  height: 100%;
+}
+
+
+
+/*-----------------------------------*\
+  #RESUME
+\*-----------------------------------*/
+
+.article-title {
+  margin-bottom: 30px;
+}
+
+/* === FIN CAMBIO === */
+
+/*-----------------------------------*\
+  #GITHUB METRICS
+\*-----------------------------------*/
+
+/* --- Github Metrics Grid --- */
+.metric-title {
+  margin-bottom: 15px;
+  text-align: center;
+  color: var(--white-2);
+  font-size: var(--fs-4);
+  font-weight: bold;
+  text-transform: none;
+  line-height: 1.3;
+}
+
+.project-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  margin-bottom: 10px;
+}
