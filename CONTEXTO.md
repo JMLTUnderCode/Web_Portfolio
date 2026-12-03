@@ -4,8 +4,8 @@ Describe el contexto del repositorio. Es agnóstico al agente.
 
 ## Resumen del proyecto
 
-- Nombre: `my-portfolio` (`Web_Portfolio`)
-- Propósito: Portafolio web profesional de Junior M. Lara T. (`@JMLTUnderCode`), publicado en `https://jmltundercode.github.io/Web_Portfolio/`. Se complementará con una página principal de tarjetas de presentación y contacto centralizado en `https://jmltundercode.github.io/`.
+- Nombre: `my-portfolio` (repositorio `portfolio`)
+- Propósito: Portafolio web profesional de Junior M. Lara T. (`@JMLTUnderCode`), publicado en `https://jmltundercode.github.io/portfolio/`. Se complementará con una página principal de tarjetas de presentación y contacto centralizado en `https://jmltundercode.github.io/`.
 - Estado: Activo en producción (despliegue automático a GitHub Pages desde `main`).
 
 ## Stack y tooling
@@ -39,7 +39,7 @@ Describe el contexto del repositorio. Es agnóstico al agente.
 - Lint / Check (instalador, desde su carpeta): `pnpm run check` y `pnpm run check:fix`; ese proyecto no define un script `lint`.
 - Typecheck: `pnpm run typecheck` (app + E2E), `pnpm run typecheck:e2e` (solo E2E); `tsc -b` también se ejecuta en `pnpm run build`
 - Tests unitarios: `pnpm run test`, `pnpm run test:watch` y `pnpm run test:coverage` (Vitest)
-- Tests E2E: `pnpm run test:e2e` (Playwright levanta un preview en `http://localhost:4173/Web_Portfolio/` con 1 worker)
+- Tests E2E: `pnpm run test:e2e` (Playwright levanta un preview en `http://localhost:4173/portfolio/` con 1 worker)
 - Build: `pnpm run build`
 - Pipeline completo: `pnpm run validate` ejecuta `pnpm install --frozen-lockfile`, `pnpm run check:fix` (o `check` en CI), `pnpm run typecheck`, `pnpm run test:coverage`, `pnpm run build` y `pnpm run test:e2e`
 - Salida de `pnpm run validate`: muestra el comando de cada fase y, cuando la fase pasa, imprime solo las líneas con avisos, advertencias, errores, fallos o deprecaciones; si falla, imprime la salida completa de esa fase.
@@ -63,4 +63,4 @@ Describe el contexto del repositorio. Es agnóstico al agente.
 
 - Servicios externos / credenciales: despliegue mediante `GITHUB_TOKEN` en GitHub Actions (`.github/workflows/deploy.yml`).
 - Limitaciones conocidas: el script `pnpm run lint` no se invoca en CI; la validación de PR lo cubre mediante `pnpm run validate`, cuya segunda fase ejecuta `pnpm run check` sin escritura y aplica las reglas de lint y formato de Biome sobre un conjunto de archivos más amplio. `coverage/`, `playwright-report/` y `test-results/` están ignorados por Git.
-- Decisiones técnicas importantes: el portafolio se sirve bajo `/Web_Portfolio/` en GitHub Pages (`vite.config.ts`), usando `HashRouter` para compatibilidad con rutas estáticas.
+- Decisiones técnicas importantes: el portafolio se sirve bajo `/portfolio/` en GitHub Pages (`vite.config.ts`), usando `HashRouter` para compatibilidad con rutas estáticas.
