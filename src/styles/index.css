@@ -2220,18 +2220,15 @@ textarea.form-input::-webkit-resizer {
     padding-bottom: 20px;
   }
 
+  /* === INICIO CAMBIO: En desktop se usa el desplegable (mobile) para evitar desborde - 2026-12-03 (JMLTUnderCode) === */
   .filter-select-box {
-    display: none;
+    display: block;
   }
 
   .filter-list {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 25px;
-    padding-left: 5px;
-    margin-bottom: 30px;
+    display: none;
   }
+  /* === FIN CAMBIO === */
 
   .filter-item button {
     color: var(--light-gray);
