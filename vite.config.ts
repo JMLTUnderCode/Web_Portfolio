@@ -5,7 +5,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
     plugins: [react()],
-    base: '/Web_Portfolio/',
+    base: '/portfolio/',
     build: {
         rollupOptions: {
             output: {

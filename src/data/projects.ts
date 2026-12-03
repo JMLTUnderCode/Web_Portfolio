@@ -57,8 +57,8 @@ export const PROJECTS: Project[] = [
         img: `${BASE_URL}assets/images/projects/project-web-portfolio.png`,
         alt: 'portafolio web',
         altEn: 'web portfolio',
-        githubUrl: 'https://github.com/JMLTUnderCode/Web_Portfolio',
-        projectUrl: 'https://jmltundercode.github.io/Web_Portfolio/#/about',
+        githubUrl: 'https://github.com/JMLTUnderCode/portfolio',
+        projectUrl: 'https://jmltundercode.github.io/portfolio/#/about',
         description:
             'Portafolio personal en React y TypeScript, con pruebas unitarias, pruebas E2E y validación automática en cada PR.',
         descriptionEn:

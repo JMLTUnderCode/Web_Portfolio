@@ -1,4 +1,4 @@
-# Web Portfolio
+# Portfolio
 
 Este es mi portafolio profesional, desarrollado en **React** y modernizado a partir de una versión inicial en HTML/CSS puro. Aquí muestro mis proyectos, experiencia y formas de contacto, integrando animaciones, filtrado dinámico y una experiencia visual atractiva.
 
@@ -18,8 +18,8 @@ Este es mi portafolio profesional, desarrollado en **React** y modernizado a par
 1. Clona el repositorio:
 
    ```sh
-   git clone https://github.com/JMLTUnderCode/Web_Portfolio.git
-   cd Web_Portfolio
+   git clone https://github.com/JMLTUnderCode/portfolio.git
+   cd portfolio
    ```
 
 2. Instala las dependencias:
@@ -34,7 +34,7 @@ Este es mi portafolio profesional, desarrollado en **React** y modernizado a par
    pnpm dev
    ```
 
-4. Abre [http://localhost:5173/Web_Portfolio/](http://localhost:5173/Web_Portfolio/) en tu navegador.
+4. Abre [http://localhost:5173/portfolio/](http://localhost:5173/portfolio/) en tu navegador.
 
 ## Scripts
 
@@ -72,7 +72,7 @@ Los comandos de la raíz trabajan solo sobre el portafolio. `agent-skills-instal
 | 5    | `pnpm run build`                              | Generar el build de producción.                  |
 | 6    | `pnpm run test:e2e`                           | Ejecutar la suite E2E con Playwright.            |
 
-Los tests E2E usan un worker para reducir carga local y levantan un preview en `http://localhost:4173/Web_Portfolio/`. Los reportes se generan en `playwright-report/` y los fallos en `test-results/`; ambos directorios, junto con `coverage/`, están ignorados por Git.
+Los tests E2E usan un worker para reducir carga local y levantan un preview en `http://localhost:4173/portfolio/`. Los reportes se generan en `playwright-report/` y los fallos en `test-results/`; ambos directorios, junto con `coverage/`, están ignorados por Git.
 
 ## Finales de línea
 
