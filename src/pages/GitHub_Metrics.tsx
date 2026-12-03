@@ -7,12 +7,15 @@ import SlideInRightOnScroll from '../components/animation/SlideInRightOnScroll';
 import { Modal } from '../components/Modal';
 import 'ldrs/react/Trefoil.css';
 import { METRICS } from '../data/metrics';
+import { useLanguage } from '../i18n';
 
+/** Página de métricas de GitHub con visor de imágenes. */
 export function GitHub_Metrics() {
     const [modalUrl, setModalUrl] = React.useState<string | null>(null);
     const [isClosing, setIsClosing] = React.useState(false);
     const [imgLoaded, setImgLoaded] = React.useState(false);
     const location = useLocation();
+    const { lang, t } = useLanguage();
     const isActive = location.pathname === '/github_metrics';
     const [loadedImages, setLoadedImages] = useState<{ [title: string]: boolean }>({});
 
@@ -40,7 +43,7 @@ export function GitHub_Metrics() {
         >
             <header>
                 <SlideInRightOnScroll>
-                    <h2 className="h2 article-title">Métricas de GitHub</h2>
+                    <h2 className="h2 article-title">{t('githubMetrics.title')}</h2>
                 </SlideInRightOnScroll>
             </header>
             <section className="projects">
@@ -52,9 +55,17 @@ export function GitHub_Metrics() {
                                     type="button"
                                     className="metric-open-btn"
                                     onClick={() => handleOpenModal(metric.url)}
-                                    title={`${metric.title}`}
+                                    title={
+                                        lang === 'en'
+                                            ? (metric.titleEn ?? metric.title)
+                                            : metric.title
+                                    }
                                 >
-                                    <h3 className="metric-title">{metric.title}</h3>
+                                    <h3 className="metric-title">
+                                        {lang === 'en'
+                                            ? (metric.titleEn ?? metric.title)
+                                            : metric.title}
+                                    </h3>
                                     <figure className="project-img">
                                         <div className="project-item-icon-box">
                                             <IoEyeOutline />

@@ -1,6 +1,7 @@
 import { CircleMenu, CircleMenuItem, TooltipPlacement } from 'react-circular-menu';
 import { SOCIALS } from '../data/socials';
 
+/** Menú circular alternativo de redes sociales (no usado actualmente). */
 export function SocialMenu() {
     return (
         <CircleMenu

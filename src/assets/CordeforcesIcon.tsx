@@ -1,5 +1,6 @@
 import type React from 'react';
 
+/** Icono SVG de Codeforces que hereda el color del texto. */
 const CodeforcesIcon: React.FC<{ width?: number }> = ({ width = 20 }) => (
     <svg
         width={width}

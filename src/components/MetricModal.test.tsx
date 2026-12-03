@@ -1,18 +1,24 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { LanguageProvider } from '../i18n';
 import { MetricModal } from './MetricModal';
 
 describe('MetricModal', () => {
+    beforeEach(() => {
+        window.localStorage.setItem('portfolio:lang', 'es');
+    });
     it('debe mostrar el loader y ocultar la imagen hasta que cargue', () => {
         const setImgLoaded = vi.fn();
         const handleCloseModal = vi.fn();
         const { container } = render(
-            <MetricModal
-                modalUrl="https://example.test/metric.png"
-                imgLoaded={false}
-                handleCloseModal={handleCloseModal}
-                setImgLoaded={setImgLoaded}
-            />
+            <LanguageProvider>
+                <MetricModal
+                    modalUrl="https://example.test/metric.png"
+                    imgLoaded={false}
+                    handleCloseModal={handleCloseModal}
+                    setImgLoaded={setImgLoaded}
+                />
+            </LanguageProvider>
         );
 
         const image = container.querySelector('img') as HTMLImageElement;
@@ -28,12 +34,14 @@ describe('MetricModal', () => {
         const setImgLoaded = vi.fn();
         const handleCloseModal = vi.fn();
         const { container } = render(
-            <MetricModal
-                modalUrl="https://example.test/metric.png"
-                imgLoaded
-                handleCloseModal={handleCloseModal}
-                setImgLoaded={setImgLoaded}
-            />
+            <LanguageProvider>
+                <MetricModal
+                    modalUrl="https://example.test/metric.png"
+                    imgLoaded
+                    handleCloseModal={handleCloseModal}
+                    setImgLoaded={setImgLoaded}
+                />
+            </LanguageProvider>
         );
 
         const image = screen.getByRole('img', { name: 'Métrica' });
@@ -44,5 +52,22 @@ describe('MetricModal', () => {
 
         fireEvent.click(container.querySelector('.metric-modal-close') as HTMLElement);
         expect(handleCloseModal).toHaveBeenCalledOnce();
+    });
+
+    it('debe renderizar en inglés', () => {
+        window.localStorage.setItem('portfolio:lang', 'en');
+        const setImgLoaded = vi.fn();
+        const handleCloseModal = vi.fn();
+        const { container } = render(
+            <LanguageProvider>
+                <MetricModal
+                    modalUrl="https://example.test/metric.png"
+                    imgLoaded
+                    handleCloseModal={handleCloseModal}
+                    setImgLoaded={setImgLoaded}
+                />
+            </LanguageProvider>
+        );
+        expect(container.querySelector('.metric-modal')).toBeInTheDocument();
     });
 });

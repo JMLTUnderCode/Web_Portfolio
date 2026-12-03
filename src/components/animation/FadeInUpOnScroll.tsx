@@ -6,6 +6,7 @@ interface FadeInUpOnScrollProps {
     className?: string;
 }
 
+/** Anima a sus hijos con `fadeInUp` cuando entran en el viewport. */
 const FadeInUpOnScroll: React.FC<FadeInUpOnScrollProps> = ({ children, className = '' }) => {
     const ref = useRef<HTMLDivElement>(null);
     const [hasAnimated, setHasAnimated] = useState(false);

@@ -1,14 +1,20 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { LanguageProvider } from '../i18n';
 import Navbar from './Navbar';
 
 describe('Navbar', () => {
+    beforeEach(() => {
+        window.localStorage.setItem('portfolio:lang', 'es');
+    });
     it('debe marcar como activa la ruta inicial', () => {
         render(
             <MemoryRouter initialEntries={['/about']}>
-                <Navbar />
+                <LanguageProvider>
+                    <Navbar />
+                </LanguageProvider>
             </MemoryRouter>
         );
 
@@ -24,7 +30,9 @@ describe('Navbar', () => {
         const user = userEvent.setup();
         render(
             <MemoryRouter initialEntries={['/about']}>
-                <Navbar />
+                <LanguageProvider>
+                    <Navbar />
+                </LanguageProvider>
             </MemoryRouter>
         );
 
@@ -36,5 +44,17 @@ describe('Navbar', () => {
             'page'
         );
         expect(screen.getByRole('link', { name: 'Sobre mí' })).not.toHaveClass('active');
+    });
+
+    it('debe renderizar en inglés', () => {
+        window.localStorage.setItem('portfolio:lang', 'en');
+        render(
+            <MemoryRouter initialEntries={['/about']}>
+                <LanguageProvider>
+                    <Navbar />
+                </LanguageProvider>
+            </MemoryRouter>
+        );
+        expect(screen.getByRole('navigation')).toBeInTheDocument();
     });
 });

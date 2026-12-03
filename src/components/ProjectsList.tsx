@@ -2,10 +2,22 @@ import { useState } from 'react';
 import { IoEyeOutline } from 'react-icons/io5';
 import { CATEGORIES } from '../constants';
 import { PROJECTS } from '../data/projects';
+import { useLanguage } from '../i18n';
 import type { Project } from '../types.d';
 import { ProjectModal } from './ProjectModal';
 
+const CATEGORY_LABELS: Record<string, { en: string; es: string }> = {
+    todos: { en: 'All', es: 'Todos' },
+    'desarrollo web': { en: 'Web Development', es: 'Desarrollo Web' },
+    cursos: { en: 'Courses', es: 'Courses' },
+    'desarrollo de juegos': { en: 'Game Development', es: 'Desarrollo de Juegos' },
+    automatización: { en: 'Automation', es: 'Automatización' },
+    herramientas: { en: 'Tooling', es: 'Herramientas' },
+};
+
+/** Lista filtrada de proyectos y su modal de detalle. */
 export function ProjectsList({ category }: { category: string }) {
+    const { lang } = useLanguage();
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
     const [isClosing, setIsClosing] = useState(false);
 
@@ -49,12 +61,19 @@ export function ProjectsList({ category }: { category: string }) {
                                 <div className="project-item-icon-box">
                                     <IoEyeOutline />
                                 </div>
-                                <img src={project.img} alt={project.alt} loading="lazy" />
+                                <img
+                                    src={project.img}
+                                    alt={
+                                        lang === 'en' ? (project.altEn ?? project.alt) : project.alt
+                                    }
+                                    loading="lazy"
+                                />
                             </figure>
-                            <h3 className="project-title">{project.title}</h3>
+                            <h3 className="project-title">
+                                {lang === 'en' ? (project.titleEn ?? project.title) : project.title}
+                            </h3>
                             <p className="project-category">
-                                {project.category.charAt(0).toUpperCase() +
-                                    project.category.slice(1)}
+                                {CATEGORY_LABELS[project.category]?.[lang] ?? project.category}
                             </p>
                         </div>
                     </li>

@@ -48,28 +48,28 @@ test.describe('Projects Page', () => {
 
     test('filtra por Desarrollo web', async ({ page }) => {
         const projects = new ProjectsPage(page);
-        await projects.filterBy('Desarrollo web');
+        await projects.filterBy('Web Development');
         await expect(projects.categoryCards('desarrollo web')).toHaveCount(2);
         await expect(projects.cards).toHaveCount(2);
     });
 
     test('filtra por Desarrollo de juegos', async ({ page }) => {
         const projects = new ProjectsPage(page);
-        await projects.filterBy('Desarrollo de juegos');
+        await projects.filterBy('Game Development');
         await expect(projects.categoryCards('desarrollo de juegos')).toHaveCount(1);
         await expect(projects.card('Dexel Survival Dungeon')).toBeVisible();
     });
 
     test('filtra por Automatización', async ({ page }) => {
         const projects = new ProjectsPage(page);
-        await projects.filterBy('Automatización');
+        await projects.filterBy('Automation');
         await expect(projects.categoryCards('automatización')).toHaveCount(1);
         await expect(projects.card('ITBS Corp Notifier')).toBeVisible();
     });
 
     test('filtra por Herramientas', async ({ page }) => {
         const projects = new ProjectsPage(page);
-        await projects.filterBy('Herramientas');
+        await projects.filterBy('Tooling');
         await expect(projects.categoryCards('herramientas')).toHaveCount(2);
     });
 

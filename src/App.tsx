@@ -13,6 +13,7 @@ const Projects = lazy(() =>
     import('./pages/Projects').then((module) => ({ default: module.Projects }))
 );
 
+/** Define las rutas de la aplicación y mantiene el header y la navegación fuera de las vistas perezosas. */
 function App() {
     return (
         <HashRouter>

@@ -6,6 +6,7 @@ interface BackOutDownProps {
     className?: string;
 }
 
+/** Anima a sus hijos con `backOutDown` cuando entran en el viewport. */
 const BackOutDown: React.FC<BackOutDownProps> = ({ children, className = '' }) => {
     const ref = useRef<HTMLDivElement>(null);
     const [hasAnimated, setHasAnimated] = useState(false);
