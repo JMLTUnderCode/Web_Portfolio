@@ -43,6 +43,7 @@ test.describe('Projects Page', () => {
     test('abre y cierra el modal restaurando el scroll', async ({ page }) => {
         const projects = new ProjectsPage(page);
         await projects.openProject('Portfolio Web');
+        await expect.poll(() => projects.modalCoversNavbar()).toBe(true);
         await projects.closeModal();
     });
 

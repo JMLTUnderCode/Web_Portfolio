@@ -44,21 +44,21 @@ describe('GitHub_Metrics', () => {
 
     it('debe abrir el modal con la métrica elegida y cerrarlo restaurando el overflow', async () => {
         const user = userEvent.setup();
-        const { container } = renderPage();
+        renderPage();
 
         await user.click(screen.getByRole('button', { name: /Trofeos/ }));
 
         expect(document.body.style.overflow).toBe('hidden');
-        const modalImage = container.querySelector('.metric-modal-img') as HTMLImageElement;
+        const modalImage = document.querySelector('.metric-modal-img') as HTMLImageElement;
         expect(modalImage).toHaveAttribute('src', METRICS[1].url);
-        expect(container.querySelector('.metric-modal-loader')).not.toBeNull();
+        expect(document.querySelector('.metric-modal-loader')).not.toBeNull();
 
         fireEvent.load(modalImage);
         expect(modalImage).toHaveClass('show');
-        expect(container.querySelector('.metric-modal-loader')).toBeNull();
+        expect(document.querySelector('.metric-modal-loader')).toBeNull();
 
-        fireEvent.click(container.querySelector('.metric-modal-close') as HTMLElement);
-        await waitFor(() => expect(container.querySelector('.metric-modal')).toBeNull(), {
+        fireEvent.click(document.querySelector('.metric-modal-close') as HTMLElement);
+        await waitFor(() => expect(document.querySelector('.metric-modal')).toBeNull(), {
             timeout: 1000,
         });
         expect(document.body.style.overflow).toBe('');
